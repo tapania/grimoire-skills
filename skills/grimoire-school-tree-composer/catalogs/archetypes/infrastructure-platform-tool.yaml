@@ -1,0 +1,42 @@
+archetype_key: infrastructure-platform-tool
+archetype_name: Infrastructure / Platform Tool
+tier: developer-and-infrastructure-tools
+description: Terraform provider/Kubernetes operator/CI plugin that reconciles desired state, manages credentials, and must
+  be safe by default.
+detection_signals:
+- Terraform provider
+- Kubernetes operator
+- K8s controller
+- CRD
+- reconcile loop
+- infrastructure as code
+- declarative config
+- drift detection
+- idempotent
+- CI plugin
+- GitHub Actions
+- build tool
+- Helm
+- provider auth
+- state management
+- error recovery
+default_school_keys:
+- application-security
+- technical-constraints-architecture
+- service-interface-and-runtime-governance
+- developer-experience-and-sdk-governance
+- supply-chain-dependency-governance
+- reliability-resilience
+- observability-incident-response
+- command-line-and-automation-discipline
+optional_school_keys:
+- identity-access-security
+- compliance-auditability
+- records-retention-legal-hold
+- privacy-data-protection
+recommended_overlay_packs:
+- developer-toolchain
+- connected-device-platform
+recommended_mode_escalations:
+- command-line-and-automation-discipline.shell-safe-escaping
+notes: Infra tools get sharp privileges and sharp edges. They should be treated accordingly.

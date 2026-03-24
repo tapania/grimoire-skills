@@ -1,0 +1,268 @@
+- key: global-enterprise-platform
+  name: Global Enterprise Platform
+  signals:
+  - multi-tenant
+  - B2B
+  - enterprise
+  - workspace
+  - SAML
+  - SCIM
+  - international customers
+  - data residency
+  schools:
+  - multi-tenant-governance
+  - identity-access-security
+  - application-security
+  - privacy-data-protection
+  - data-sovereignty-cross-border
+  - compliance-auditability
+  - interoperability-portability
+  - records-retention-legal-hold
+  - reliability-resilience
+  - observability-incident-response
+  - supply-chain-dependency-governance
+  - accessibility-inclusive-design
+  - internationalization-localization
+- key: global-consumer-platform
+  name: Global Consumer Platform
+  signals:
+  - consumer
+  - social
+  - marketplace
+  - UGC
+  - global audience
+  - subscriptions
+  - ads
+  - viral
+  schools:
+  - identity-access-security
+  - application-security
+  - privacy-data-protection
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - trust-safety-abuse
+  - ranking-recommendation-integrity
+  - monetization-consumer-protection
+  - reliability-resilience
+  - observability-incident-response
+  - supply-chain-dependency-governance
+- key: ai-native-product
+  name: AI-Native Product
+  signals:
+  - AI
+  - LLM
+  - agent
+  - RAG
+  - assistant
+  - copilot
+  - model
+  - prompt
+  schools:
+  - ai-safety-model-governance
+  - human-oversight-decision-accountability
+  - ai-content-provenance-and-ip
+  - privacy-data-protection
+  - data-governance-quality-lineage
+  - observability-incident-response
+  - supply-chain-dependency-governance
+  - accessibility-inclusive-design
+  - internationalization-localization
+- key: regulated-ai-high-impact
+  name: Regulated AI / High-Impact Automation
+  signals:
+  - high-risk AI
+  - eligibility
+  - clinical decision support
+  - fraud decision
+  - public service decision
+  - grading
+  - risk score
+  schools:
+  - ai-safety-model-governance
+  - human-oversight-decision-accountability
+  - privacy-data-protection
+  - compliance-auditability
+  - records-retention-legal-hold
+  - data-governance-quality-lineage
+  - accessibility-inclusive-design
+  - internationalization-localization
+- key: marketplace-with-payments
+  name: Marketplace with Payments
+  signals:
+  - marketplace
+  - seller
+  - checkout
+  - inventory
+  - payout
+  - fees
+  - refund
+  - merchant
+  schools:
+  - commerce-marketplace-integrity
+  - financial-controls-and-payments
+  - identity-access-security
+  - application-security
+  - privacy-data-protection
+  - monetization-consumer-protection
+  - trust-safety-abuse
+  - reliability-resilience
+  - observability-incident-response
+  - records-retention-legal-hold
+- key: public-sector-multilingual
+  name: Public Sector Multilingual
+  signals:
+  - government
+  - agency
+  - public portal
+  - citizen
+  - procurement
+  - FOIA
+  - '508'
+  - multilingual
+  schools:
+  - public-sector-accountability-and-procurement
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - privacy-data-protection
+  - data-sovereignty-cross-border
+  - records-retention-legal-hold
+  - compliance-auditability
+  - reliability-resilience
+  - observability-incident-response
+  - identity-access-security
+- key: healthcare-clinical-ai
+  name: Healthcare / Clinical AI
+  signals:
+  - patient
+  - clinical
+  - PHI
+  - telemedicine
+  - diagnosis assist
+  - triage
+  - HIPAA
+  schools:
+  - healthcare-clinical-safety-and-phi
+  - ai-safety-model-governance
+  - human-oversight-decision-accountability
+  - privacy-data-protection
+  - compliance-auditability
+  - records-retention-legal-hold
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - reliability-resilience
+  - observability-incident-response
+- key: kid-facing-edtech
+  name: Kid-Facing EdTech
+  signals:
+  - student
+  - school
+  - teacher
+  - quiz
+  - children
+  - under 13
+  - LMS
+  - classroom
+  schools:
+  - learner-protection-and-academic-integrity
+  - privacy-data-protection
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - trust-safety-abuse
+  - content-integrity-editorial-governance
+  - reliability-resilience
+  - observability-incident-response
+- key: connected-device-platform
+  name: Connected Device Platform
+  signals:
+  - device
+  - fleet
+  - OTA
+  - telemetry
+  - edge
+  - offline device
+  - firmware
+  schools:
+  - device-edge-and-embedded-safety
+  - identity-access-security
+  - application-security
+  - data-governance-quality-lineage
+  - pipeline-processing-integrity
+  - reliability-resilience
+  - observability-incident-response
+  - supply-chain-dependency-governance
+  - data-sovereignty-cross-border
+- key: realtime-collaboration-suite
+  name: Realtime Collaboration Suite
+  signals:
+  - real-time collaboration
+  - presence
+  - shared editing
+  - whiteboard
+  - CRDT
+  - OT
+  schools:
+  - collaboration-integrity
+  - content-integrity-editorial-governance
+  - identity-access-security
+  - application-security
+  - privacy-data-protection
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - reliability-resilience
+  - observability-incident-response
+- key: developer-toolchain
+  name: Developer Toolchain
+  signals:
+  - CLI
+  - SDK
+  - API
+  - plugin
+  - CI
+  - developer tool
+  - automation
+  schools:
+  - developer-experience-and-sdk-governance
+  - service-interface-and-runtime-governance
+  - command-line-and-automation-discipline
+  - technical-constraints-architecture
+  - supply-chain-dependency-governance
+  - application-security
+- key: global-media-platform
+  name: Global Media Platform
+  signals:
+  - streaming
+  - video
+  - audio
+  - podcast
+  - captions
+  - DRM
+  - creator platform
+  schools:
+  - media-rights-and-distribution
+  - accessibility-inclusive-design
+  - internationalization-localization
+  - trust-safety-abuse
+  - ranking-recommendation-integrity
+  - monetization-consumer-protection
+  - privacy-data-protection
+  - reliability-resilience
+  - observability-incident-response
+- key: offline-first-cross-platform
+  name: Offline-First Cross-Platform
+  signals:
+  - offline-first
+  - sync
+  - PWA
+  - mobile
+  - desktop
+  - field app
+  - intermittent connectivity
+  schools:
+  - technical-constraints-architecture
+  - mobile-lifecycle-device-experience
+  - pwa-offline-and-cache-governance
+  - desktop-host-integration-safety
+  - reliability-resilience
+  - observability-incident-response
+  - data-governance-quality-lineage
+  - identity-access-security

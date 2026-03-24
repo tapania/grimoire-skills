@@ -1,0 +1,135 @@
+key: technical-constraints-architecture
+name: Technical Constraints & Architecture
+category: platform
+description: Project-defining architectural invariants, environment limits, and resource budgets that shape what may be built
+  at all.
+when_to_apply_signals:
+- single binary
+- offline-first
+- embedded
+- serverless
+- resource budget
+- no external db
+- authoritative server
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: declared-architectural-invariants
+  name: Declared Architectural Invariants
+  description: Non-negotiable constraints such as single-binary deployment, authoritative server, offline-first, or no external
+    state are explicit and enforced at design time.
+  triggers:
+  - architectural-invariant
+  - deployment-model
+  - offline-capable
+  - authoritative-server
+  required_evidence:
+  - architecture-constraint-doc
+  - gate-check-rules
+  - exception-register
+  severity: high
+  mode: sealed
+- key: deterministic-builds-and-releases
+  name: Deterministic Builds & Releases
+  description: Build and release steps are scripted, repeatable, and sufficiently pinned that the same input does not produce
+    mystery snowflakes.
+  triggers:
+  - release-build
+  - package-publish
+  - firmware-build
+  - desktop-installer
+  required_evidence:
+  - build-reproducibility-notes
+  - version-pin-manifest
+  - release-checklist
+  severity: medium
+  mode: advisory
+- key: external-dependency-justification
+  name: External Dependency Justification
+  description: Non-trivial runtime dependencies are chosen deliberately against the product's deployment and recovery model
+    rather than by fashion or copy-paste inertia.
+  triggers:
+  - new-infrastructure-dependency
+  - managed-service
+  - database-choice
+  - message-broker
+  required_evidence:
+  - dependency-rationale
+  - operational-impact-review
+  - fallback-plan
+  severity: medium
+  mode: advisory
+- key: explicit-state-boundaries
+  name: Explicit State Boundaries
+  description: The system declares what state is source-of-truth, cached, replicated, or derived so synchronization errors
+    are treated as design problems, not folklore.
+  triggers:
+  - persists-data
+  - cache-write
+  - sync-engine
+  - replication-flow
+  required_evidence:
+  - state-boundary-diagram
+  - source-of-truth-register
+  - sync-consistency-tests
+  severity: high
+  mode: advisory
+- key: resource-budget-enforcement
+  name: Resource Budget Enforcement
+  description: Critical paths declare memory, startup, bandwidth, latency, or binary-size budgets when the environment makes
+    those limits real.
+  triggers:
+  - startup-path
+  - low-end-device-target
+  - embedded-target
+  - edge-device
+  - render-loop
+  required_evidence:
+  - resource-budget-doc
+  - budget-test-results
+  - regression-thresholds
+  severity: medium
+  mode: advisory
+- key: unsupported-platform-rejection
+  name: Unsupported Platform Rejection
+  description: When environments are out of scope, the system fails clearly and safely rather than pretending compatibility
+    until it ruins someone's afternoon.
+  triggers:
+  - platform-detection
+  - installer-run
+  - feature-gating
+  - api-client-runtime
+  required_evidence:
+  - support-matrix
+  - unsupported-platform-messages
+  - compatibility-gate-tests
+  severity: low
+  mode: advisory

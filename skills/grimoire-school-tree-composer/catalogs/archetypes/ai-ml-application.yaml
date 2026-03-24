@@ -1,0 +1,53 @@
+archetype_key: ai-ml-application
+archetype_name: AI/ML Application
+tier: data-and-ai
+description: AI system (inference API, RAG, training, or agent) with model/prompt versioning, guardrails, evaluation, and
+  cost control.
+detection_signals:
+- AI
+- ML
+- LLM
+- inference
+- RAG
+- retrieval augmented generation
+- embeddings
+- vector database
+- prompt
+- agent
+- tool use
+- fine-tuning
+- model versioning
+- evaluation
+- hallucination
+- guardrails
+- prompt injection
+- token cost
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- accessibility-inclusive-design
+- internationalization-localization
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ai-content-provenance-and-ip
+- data-governance-quality-lineage
+- observability-incident-response
+- reliability-resilience
+- supply-chain-dependency-governance
+- records-retention-legal-hold
+optional_school_keys:
+- compliance-auditability
+- ranking-recommendation-integrity
+- public-sector-accountability-and-procurement
+- healthcare-clinical-safety-and-phi
+- financial-controls-and-payments
+- learner-protection-and-academic-integrity
+recommended_overlay_packs:
+- ai-native-product
+- regulated-ai-high-impact
+recommended_mode_escalations:
+- ai-safety-model-governance.prompt-injection-and-tool-boundary
+notes: AI applications need more than a model wrapper. They need release governance, oversight, source boundaries, and receipts
+  for their behavior.

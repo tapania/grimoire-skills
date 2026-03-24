@@ -1,0 +1,43 @@
+archetype_key: data-pipeline-etl
+archetype_name: Data Pipeline / ETL
+tier: data-and-ai
+description: Batch or streaming pipeline for ingest/transform/load with schema evolution, monitoring, and lineage.
+detection_signals:
+- ETL
+- data pipeline
+- Airflow
+- Dagster
+- dbt
+- Spark
+- Flink
+- Kafka
+- streaming
+- batch job
+- data lake
+- data warehouse
+- schema evolution
+- backfill
+- CDC
+- lineage
+default_school_keys:
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- data-governance-quality-lineage
+- pipeline-processing-integrity
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- service-interface-and-runtime-governance
+- records-retention-legal-hold
+optional_school_keys:
+- compliance-auditability
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- technical-constraints-architecture
+recommended_overlay_packs:
+- connected-device-platform
+- regulated-ai-high-impact
+recommended_mode_escalations:
+- data-sovereignty-cross-border.region-binding-for-regulated-data
+notes: Pipelines fail in boring-looking ways that become very expensive. The defaults should respect boring-looking failure.

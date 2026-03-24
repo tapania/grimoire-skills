@@ -1,0 +1,131 @@
+key: application-security
+name: Application Security
+category: core
+description: Defensive handling of untrusted input, files, callbacks, and interpreter boundaries across public and internal
+  surfaces.
+when_to_apply_signals:
+- public-facing
+- accepts-user-input
+- file upload
+- webhook
+- HTML
+- script
+- parser
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: input-validation-and-sanitization
+  name: Input Validation & Sanitization
+  description: Untrusted input is validated for type, size, shape, and policy before it reaches business logic or storage.
+  triggers:
+  - accepts-user-input
+  - api-endpoint
+  - form-submit
+  - message-ingest
+  required_evidence:
+  - input-validation-checklist
+  - negative-test-cases
+  - parser-boundary-review
+  severity: high
+  mode: sealed
+- key: safe-rendering-of-untrusted-content
+  name: Safe Rendering of Untrusted Content
+  description: User- or third-party-supplied content is escaped, sanitized, or sandboxed before rendering to users or operators.
+  triggers:
+  - renders-user-content
+  - rich-text
+  - markdown
+  - html-output
+  required_evidence:
+  - rendering-sanitization-design
+  - xss-test-suite
+  - content-rendering-audit
+  severity: high
+  mode: sealed
+- key: file-upload-and-processing-safety
+  name: File Upload & Processing Safety
+  description: Uploaded files are type-checked, size-limited, malware-scanned or transformed as needed, and never trusted
+    by extension or filename alone.
+  triggers:
+  - file-upload
+  - document-preview
+  - media-ingest
+  - attachment-download
+  required_evidence:
+  - file-handling-policy
+  - mime-type-test-cases
+  - malware-scan-integration-proof
+  severity: medium
+  mode: advisory
+- key: callback-and-webhook-authenticity
+  name: Callback & Webhook Authenticity
+  description: Inbound callbacks and webhooks are authenticated, replay-aware, and schema-validated before side effects occur.
+  triggers:
+  - webhook-handler
+  - callback-endpoint
+  - third-party-integration
+  required_evidence:
+  - webhook-auth-spec
+  - replay-protection-tests
+  - partner-contract-examples
+  severity: medium
+  mode: advisory
+- key: browser-boundary-controls
+  name: Browser Boundary Controls
+  description: Cross-origin, cross-site request, framing, and embedded execution boundaries are explicitly designed rather
+    than left to framework defaults.
+  triggers:
+  - browser-surface
+  - embedded-widget
+  - cross-origin-request
+  - cookie-auth
+  required_evidence:
+  - cors-csrf-design
+  - browser-security-header-audit
+  - embedded-surface-review
+  severity: medium
+  mode: advisory
+- key: interpreter-boundary-hardening
+  name: Interpreter Boundary Hardening
+  description: Features that invoke shells, templates, queries, or deserializers avoid unsafe dynamic execution and use constrained
+    APIs or sandboxing.
+  triggers:
+  - executes-command
+  - template-evaluation
+  - dynamic-query
+  - deserialization
+  - plugin-execution
+  required_evidence:
+  - interpreter-boundary-review
+  - safe-api-usage-audit
+  - rce-regression-tests
+  severity: high
+  mode: advisory

@@ -1,0 +1,26 @@
+key: connected-device-platform
+name: Connected Device Platform
+description: For IoT and edge systems with fleet identity, OTA updates, offline operation, and telemetry pipelines.
+apply_when_signals:
+- device
+- fleet
+- OTA
+- telemetry
+- edge
+- offline device
+- firmware
+recommended_school_keys:
+- device-edge-and-embedded-safety
+- identity-access-security
+- application-security
+- data-governance-quality-lineage
+- pipeline-processing-integrity
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- data-sovereignty-cross-border
+recommended_mode_escalations:
+- school_key: device-edge-and-embedded-safety
+  ward_key: secure-boot-and-signed-firmware
+  mode: sealed
+notes: The pack for fleets, sensors, remote commands, and physical-world failure modes.

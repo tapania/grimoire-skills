@@ -1,0 +1,53 @@
+archetype_key: fintech-payments
+archetype_name: Fintech / Payments
+tier: regulated-domains
+description: Money movement platform (wallets, payouts, banking, trading) with strict transaction integrity, PCI-DSS, KYC/AML,
+  and audit needs.
+detection_signals:
+- fintech
+- payments
+- transactions
+- ledger
+- wallet
+- payouts
+- settlement
+- reconciliation
+- PCI
+- PCI-DSS
+- card payments
+- ACH
+- SEPA
+- KYC
+- AML
+- KYB
+- fraud detection
+- chargeback
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- compliance-auditability
+- financial-controls-and-payments
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- accessibility-inclusive-design
+- internationalization-localization
+- supply-chain-dependency-governance
+- service-interface-and-runtime-governance
+optional_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ranking-recommendation-integrity
+- public-sector-accountability-and-procurement
+recommended_overlay_packs:
+- marketplace-with-payments
+- regulated-ai-high-impact
+- global-enterprise-platform
+recommended_mode_escalations:
+- financial-controls-and-payments.idempotent-money-movement
+- compliance-auditability.immutable-audit-trail-for-sensitive-actions
+- data-sovereignty-cross-border.region-binding-for-regulated-data
+notes: Money movement is where retries become lawsuits. The defaults should behave like that sentence is true, because it
+  is.

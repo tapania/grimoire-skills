@@ -1,0 +1,46 @@
+archetype_key: mobile-app-with-backend
+archetype_name: Mobile App with Backend
+tier: mobile-and-cross-platform
+description: iOS/Android app (native/RN/Flutter) backed by APIs; includes offline behavior, push, deep links, and updates.
+detection_signals:
+- iOS
+- Android
+- React Native
+- Flutter
+- mobile app
+- push notifications
+- deep links
+- offline mode
+- sync
+- background fetch
+- API backend
+- app store
+- Google Play
+- crash reporting
+- feature flags
+- remote config
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- mobile-lifecycle-device-experience
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- service-interface-and-runtime-governance
+optional_school_keys:
+- pwa-offline-and-cache-governance
+- monetization-consumer-protection
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- data-sovereignty-cross-border
+- records-retention-legal-hold
+recommended_overlay_packs:
+- offline-first-cross-platform
+- global-consumer-platform
+- ai-native-product
+recommended_mode_escalations: []
+notes: Mobile defaults should assume lifecycle interruption, notification pressure, local-state risk, and stores that sometimes
+  behave like moody emperors.

@@ -1,0 +1,106 @@
+key: pwa-offline-and-cache-governance
+name: PWA Offline & Cache Governance
+category: platform
+description: Service worker scope, cache invalidation, offline queues, and stale-data signaling for installable web apps.
+when_to_apply_signals:
+- PWA
+- service worker
+- offline
+- installable
+- cache
+- manifest
+- push
+common_archetypes:
+- progressive-web-app
+- mobile-app-with-backend
+- consumer-web-app
+- content-publishing-platform
+regulatory_refs: []
+wards:
+- key: service-worker-scope-discipline
+  name: Service Worker Scope Discipline
+  description: Service worker scope is intentionally bounded so caching and request interception do not accidentally hijack
+    unrelated surfaces.
+  triggers:
+  - service-worker
+  - route-intercept
+  - offline-cache
+  required_evidence:
+  - service-worker-scope-doc
+  - scope-tests
+  - route-ownership-map
+  severity: medium
+  mode: advisory
+- key: cache-invalidation-contract
+  name: Cache Invalidation Contract
+  description: The product defines how critical assets and data refresh, expire, or bypass caches instead of hoping stale
+    content will behave itself.
+  triggers:
+  - offline-cache
+  - asset-cache
+  - api-cache
+  - release-build
+  required_evidence:
+  - cache-strategy-doc
+  - invalidation-tests
+  - staleness-policy
+  severity: high
+  mode: advisory
+- key: offline-write-queue-integrity
+  name: Offline Write Queue Integrity
+  description: Writes queued offline survive refreshes and reconnects without duplication, silent drops, or reordering surprises
+    beyond the declared model.
+  triggers:
+  - offline-capable
+  - sync-engine
+  - background-sync
+  - form-submit
+  required_evidence:
+  - queue-state-machine
+  - reconnect-test-results
+  - duplicate-write-tests
+  severity: high
+  mode: advisory
+- key: stale-data-user-notice
+  name: Stale Data User Notice
+  description: Users are told when they are viewing cached or offline data whose freshness matters to the task at hand.
+  triggers:
+  - offline-cache
+  - dashboard-view
+  - inventory-view
+  - message-thread
+  required_evidence:
+  - freshness-ui-spec
+  - stale-state-test-cases
+  - copy-review
+  severity: medium
+  mode: advisory
+- key: installability-baseline
+  name: Installability Baseline
+  description: Installability claims are backed by manifest, icon, navigation, and offline behavior that actually meet platform
+    expectations.
+  triggers:
+  - app-manifest
+  - service-worker
+  - install-prompt
+  - home-screen-install
+  required_evidence:
+  - installability-checklist
+  - cross-browser-tests
+  - manifest-audit
+  severity: low
+  mode: advisory
+- key: push-subscription-permission-hygiene
+  name: Push Subscription Permission Hygiene
+  description: Push subscription, renewal, and revocation paths are explicit and do not depend on broken or stale service-worker
+    state.
+  triggers:
+  - push-notification
+  - service-worker
+  - permission-prompt
+  required_evidence:
+  - push-lifecycle-doc
+  - subscription-renewal-tests
+  - revocation-flow-checklist
+  severity: medium
+  mode: advisory

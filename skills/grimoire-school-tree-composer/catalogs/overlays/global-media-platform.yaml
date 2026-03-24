@@ -1,0 +1,23 @@
+key: global-media-platform
+name: Global Media Platform
+description: For streaming or publishing systems with rights windows, captions, moderation, ranking, and subscription pressure.
+apply_when_signals:
+- streaming
+- video
+- audio
+- podcast
+- captions
+- DRM
+- creator platform
+recommended_school_keys:
+- media-rights-and-distribution
+- accessibility-inclusive-design
+- internationalization-localization
+- trust-safety-abuse
+- ranking-recommendation-integrity
+- monetization-consumer-protection
+- privacy-data-protection
+- reliability-resilience
+- observability-incident-response
+recommended_mode_escalations: []
+notes: Appropriate for video, audio, live streaming, and creator ecosystems.

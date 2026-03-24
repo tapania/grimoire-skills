@@ -1,0 +1,46 @@
+archetype_key: iot-platform
+archetype_name: IoT Platform
+tier: specialized
+description: Device fleet management with telemetry ingest, command/control, OTA firmware updates, and intermittent connectivity.
+detection_signals:
+- IoT
+- device management
+- fleet
+- telemetry
+- MQTT
+- CoAP
+- edge gateway
+- device provisioning
+- device certificates
+- OTA updates
+- firmware
+- digital twin
+- sensor data
+- commands
+- offline operation
+- constrained bandwidth
+- device authentication
+default_school_keys:
+- device-edge-and-embedded-safety
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- data-governance-quality-lineage
+- pipeline-processing-integrity
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- technical-constraints-architecture
+optional_school_keys:
+- compliance-auditability
+- records-retention-legal-hold
+- internationalization-localization
+- accessibility-inclusive-design
+recommended_overlay_packs:
+- connected-device-platform
+- offline-first-cross-platform
+recommended_mode_escalations:
+- device-edge-and-embedded-safety.secure-boot-and-signed-firmware
+notes: IoT defaults should assume constrained links, hostile environments, fleet identity, and updates that can brick physical
+  things if handled like web deploys.

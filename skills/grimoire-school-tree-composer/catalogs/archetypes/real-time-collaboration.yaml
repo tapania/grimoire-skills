@@ -1,0 +1,44 @@
+archetype_key: real-time-collaboration
+archetype_name: Real-Time Collaboration
+tier: web-applications
+description: Multi-user, low-latency collaboration (docs/whiteboards/editors) with concurrent editing and presence.
+detection_signals:
+- real-time collaboration
+- collaborative editing
+- live cursors
+- presence
+- shared document
+- concurrent editing
+- CRDT
+- operational transform
+- OT
+- WebSocket
+- multiplayer editor
+- comments
+- mentions
+- version history
+- conflict resolution
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- collaboration-integrity
+- content-integrity-editorial-governance
+- reliability-resilience
+- observability-incident-response
+- data-governance-quality-lineage
+- service-interface-and-runtime-governance
+optional_school_keys:
+- multi-tenant-governance
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- records-retention-legal-hold
+- data-sovereignty-cross-border
+recommended_overlay_packs:
+- realtime-collaboration-suite
+- offline-first-cross-platform
+recommended_mode_escalations: []
+notes: The defaults should care about merge semantics, authorship, presence expiry, and replayability—the tiny goblins that
+  ruin collaborative tools.

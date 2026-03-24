@@ -1,0 +1,110 @@
+key: mobile-lifecycle-device-experience
+name: Mobile Lifecycle & Device Experience
+category: platform
+description: Mobile-specific lifecycle, local state, deep linking, notification, and resource-budget governance.
+when_to_apply_signals:
+- mobile
+- iOS
+- Android
+- push notification
+- offline sync
+- deep link
+- background task
+common_archetypes:
+- mobile-app-with-backend
+- cross-platform-app
+- mobile-game
+- progressive-web-app
+regulatory_refs:
+- App Store Review Guidelines
+wards:
+- key: background-termination-resilience
+  name: Background Termination Resilience
+  description: If the OS suspends or kills the app mid-operation, local and remote state remain recoverable and user-visible
+    corruption is avoided.
+  triggers:
+  - background-task
+  - sync-engine
+  - file-upload
+  - transactional-flow
+  - mobile-os-lifecycle
+  required_evidence:
+  - lifecycle-state-machine
+  - kill-resume-test-results
+  - write-ahead-or-recovery-design
+  severity: high
+  mode: advisory
+- key: deep-link-safety
+  name: Deep Link Safety
+  description: Deep links and universal/app links validate parameters, auth state, and action safety before dropping users
+    into sensitive surfaces.
+  triggers:
+  - deep-link
+  - external-intent
+  - password-reset-link
+  - share-target
+  required_evidence:
+  - deep-link-routing-spec
+  - parameter-validation-tests
+  - auth-state-transition-review
+  severity: medium
+  mode: advisory
+- key: push-permission-gracefulness
+  name: Push Permission Gracefulness
+  description: Notification permission requests are timed and explained so denial does not break core product value or create
+    dark-pattern pressure.
+  triggers:
+  - push-notification
+  - permission-prompt
+  - re-engagement-campaign
+  required_evidence:
+  - notification-prompt-flow
+  - permission-fallback-design
+  - store-policy-review
+  severity: low
+  mode: advisory
+- key: secure-local-storage
+  name: Secure Local Storage
+  description: Sensitive local state uses platform-appropriate protected storage and declares what may persist offline versus
+    what must be ephemeral.
+  triggers:
+  - offline-cache
+  - stores-credentials
+  - token-storage
+  - downloaded-records
+  required_evidence:
+  - local-storage-policy
+  - platform-storage-audit
+  - device-loss-threat-model
+  severity: high
+  mode: advisory
+- key: upgrade-migration-safety
+  name: Upgrade Migration Safety
+  description: App upgrades safely migrate local schemas, caches, and cryptographic material without stranding or corrupting
+    existing installs.
+  triggers:
+  - app-upgrade
+  - local-schema-change
+  - encryption-key-rotation
+  - offline-cache
+  required_evidence:
+  - migration-plan
+  - upgrade-test-matrix
+  - rollback-compatibility-notes
+  severity: medium
+  mode: advisory
+- key: battery-network-budget
+  name: Battery & Network Budget
+  description: Background sync, telemetry, and media behavior respect battery, radio, and metered-network realities rather
+    than behaving like a caffeinated desktop app.
+  triggers:
+  - background-task
+  - telemetry-upload
+  - streaming-media
+  - sync-engine
+  required_evidence:
+  - resource-budget-doc
+  - battery-profile-results
+  - metered-network-behavior-tests
+  severity: medium
+  mode: advisory

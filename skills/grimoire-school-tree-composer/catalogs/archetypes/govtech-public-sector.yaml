@@ -1,0 +1,50 @@
+archetype_key: govtech-public-sector
+archetype_name: GovTech / Public Sector
+tier: regulated-domains
+description: Government service portal with public access, strict accessibility (Section 508), security baselines (NIST/FedRAMP),
+  and data sovereignty.
+detection_signals:
+- government
+- public sector
+- civic portal
+- benefits
+- permits
+- licenses
+- citizen portal
+- Section 508
+- FedRAMP
+- NIST 800-53
+- FISMA
+- procurement
+- data sovereignty
+- multilingual
+- public records
+- FOIA
+- open data
+- identity verification
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- compliance-auditability
+- public-sector-accountability-and-procurement
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- accessibility-inclusive-design
+- internationalization-localization
+- interoperability-portability
+optional_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ranking-recommendation-integrity
+- content-integrity-editorial-governance
+recommended_overlay_packs:
+- public-sector-multilingual
+- regulated-ai-high-impact
+recommended_mode_escalations:
+- data-sovereignty-cross-border.region-binding-for-regulated-data
+- compliance-auditability.immutable-audit-trail-for-sensitive-actions
+notes: Govtech defaults should assume procurement scrutiny, public records pressure, multilingual obligations, and low tolerance
+  for mysterious decisioning.

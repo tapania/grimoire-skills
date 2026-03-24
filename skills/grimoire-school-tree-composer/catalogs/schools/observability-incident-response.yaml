@@ -1,0 +1,133 @@
+key: observability-incident-response
+name: Observability & Incident Response
+category: operations
+description: Telemetry, alerts, runbooks, and incident records that make production behavior legible before, during, and after
+  failure.
+when_to_apply_signals:
+- logging
+- metrics
+- tracing
+- on-call
+- incident
+- runbook
+- SLO
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs:
+- NIS2
+- DORA
+wards:
+- key: structured-log-schema
+  name: Structured Log Schema
+  description: Logs are structured, queryable, and stable enough to support alerting and investigations without regex archaeology.
+  triggers:
+  - log-output
+  - background-job
+  - api-endpoint
+  - client-crash-report
+  required_evidence:
+  - logging-schema
+  - sample-log-events
+  - log-retention-plan
+  severity: medium
+  mode: advisory
+- key: sli-slo-and-alert-coverage
+  name: SLI/SLO & Alert Coverage
+  description: Critical user journeys and system paths have service indicators, thresholds, and alerting tied to the experience
+    that can actually fail.
+  triggers:
+  - critical-workflow
+  - api-endpoint
+  - queue-processing
+  - stream-processing
+  required_evidence:
+  - sli-slo-catalog
+  - alert-routing-matrix
+  - alert-test-results
+  severity: high
+  mode: advisory
+- key: traceability-across-boundaries
+  name: Traceability Across Boundaries
+  description: Requests and jobs can be followed across services, async hops, and third-party edges closely enough to isolate
+    failure domains.
+  triggers:
+  - distributed-system
+  - service-to-service-call
+  - queue-processing
+  - third-party-integration
+  required_evidence:
+  - trace-propagation-design
+  - sample-traces
+  - correlation-id-policy
+  severity: medium
+  mode: advisory
+- key: runbook-linked-alerts
+  name: Runbook-Linked Alerts
+  description: Actionable alerts link to a current runbook or playbook so the first responder is not debugging policy from
+    scratch at 03:17.
+  triggers:
+  - incident-alert
+  - on-call
+  - critical-dependency
+  required_evidence:
+  - runbook-index
+  - alert-to-runbook-map
+  - runbook-review-log
+  severity: medium
+  mode: advisory
+- key: incident-timeline-preservation
+  name: Incident Timeline Preservation
+  description: Incidents preserve a durable timeline of symptoms, actions, decisions, and affected scopes for later review
+    and external reporting.
+  triggers:
+  - incident-response
+  - customer-impact
+  - security-incident
+  - outage
+  required_evidence:
+  - incident-template
+  - timeline-record-example
+  - communications-log
+  severity: medium
+  mode: advisory
+- key: postmortem-action-tracking
+  name: Postmortem & Action Tracking
+  description: Significant incidents produce corrective actions with owners and follow-up, not just a solemn PDF written to
+    appease the outage gods.
+  triggers:
+  - outage
+  - security-incident
+  - sev1
+  - customer-impact
+  required_evidence:
+  - postmortem-template
+  - action-tracker
+  - closure-attestations
+  severity: low
+  mode: advisory

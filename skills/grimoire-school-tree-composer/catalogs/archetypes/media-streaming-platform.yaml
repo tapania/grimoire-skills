@@ -1,0 +1,49 @@
+archetype_key: media-streaming-platform
+archetype_name: Media / Streaming Platform
+tier: specialized
+description: Video/audio hosting or live streaming with transcoding, CDNs, adaptive bitrate playback, rights management, and
+  moderation.
+detection_signals:
+- streaming
+- live stream
+- VOD
+- video platform
+- podcast hosting
+- HLS
+- MPEG-DASH
+- ABR
+- transcoding
+- CDN
+- DRM
+- widevine
+- fairplay
+- playback
+- buffering
+- content moderation
+- livestream chat
+- creator
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- media-rights-and-distribution
+- trust-safety-abuse
+- ranking-recommendation-integrity
+- monetization-consumer-protection
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+optional_school_keys:
+- ai-safety-model-governance
+- ai-content-provenance-and-ip
+- data-sovereignty-cross-border
+- content-integrity-editorial-governance
+recommended_overlay_packs:
+- global-media-platform
+- global-consumer-platform
+- ai-native-product
+recommended_mode_escalations: []
+notes: Media platforms combine rights, moderation, captions, ranking, and monetization—several legal and technical weather
+  systems colliding at once.

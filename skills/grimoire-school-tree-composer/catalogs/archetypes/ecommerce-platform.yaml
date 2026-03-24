@@ -1,0 +1,49 @@
+archetype_key: ecommerce-platform
+archetype_name: E-Commerce Platform
+tier: web-applications
+description: Online store or marketplace with carts, checkout, payments, inventory, refunds, and order fulfillment.
+detection_signals:
+- checkout
+- shopping cart
+- orders
+- order management
+- inventory
+- SKU
+- product catalog
+- payments
+- payment gateway
+- refunds
+- chargeback
+- shipping
+- tax calculation
+- promo code
+- discount
+- coupon
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- monetization-consumer-protection
+- commerce-marketplace-integrity
+- financial-controls-and-payments
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+- supply-chain-dependency-governance
+- ranking-recommendation-integrity
+optional_school_keys:
+- trust-safety-abuse
+- data-sovereignty-cross-border
+- compliance-auditability
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+recommended_overlay_packs:
+- marketplace-with-payments
+- global-consumer-platform
+recommended_mode_escalations:
+- commerce-marketplace-integrity.price-consistency
+- financial-controls-and-payments.idempotent-money-movement
+notes: Commerce defaults should assume legal exposure from pricing drift, retries, refunds, and seller abuse—not just generic
+  web security.

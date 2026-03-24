@@ -1,0 +1,116 @@
+key: financial-controls-and-payments
+name: Financial Controls & Payments
+category: regulated
+description: Money movement integrity, reconciliation, authentication, suspicious activity handling, and approval controls
+  for financial systems.
+when_to_apply_signals:
+- payment
+- ledger
+- transaction
+- wallet
+- bank
+- trading
+- reconciliation
+- payout
+common_archetypes:
+- fintech-payments
+- ecommerce-platform
+- enterprise-saas
+- mobile-game
+- consumer-web-app
+regulatory_refs:
+- PCI DSS v4.0.1
+- PSD2
+- DORA
+- AML/CFT
+wards:
+- key: idempotent-money-movement
+  name: Idempotent Money Movement
+  description: Payment capture, transfer, refund, and payout operations are idempotent across retries, callbacks, and operator
+    actions.
+  triggers:
+  - initiates-money-movement
+  - payment-callback
+  - refund-processing
+  - payout-processing
+  required_evidence:
+  - money-movement-state-machine
+  - idempotency-test-suite
+  - replay-protection-review
+  severity: high
+  mode: sealed
+- key: reconciliation-and-ledger-closure
+  name: Reconciliation & Ledger Closure
+  description: External processor records, internal ledger entries, and user-visible balances reconcile on a defined cadence
+    with exception handling.
+  triggers:
+  - ledger-write
+  - processor-settlement
+  - balance-display
+  - payout-processing
+  required_evidence:
+  - reconciliation-runbook
+  - break-report-samples
+  - ledger-close-checklist
+  severity: high
+  mode: advisory
+- key: strong-customer-authentication
+  name: Strong Customer Authentication
+  description: Customer payment or account-risk flows apply step-up authentication where required by the payment model and
+    region.
+  triggers:
+  - payment-authorize
+  - new-beneficiary
+  - device-enrollment
+  - high-risk-login
+  required_evidence:
+  - sca-policy
+  - challenge-flow-diagram
+  - regional-payment-rule-matrix
+  severity: medium
+  mode: advisory
+- key: suspicious-activity-escalation
+  name: Suspicious Activity Escalation
+  description: Potential fraud or money laundering patterns route to review and case handling instead of being treated as
+    mere 'interesting analytics.'
+  triggers:
+  - fraud-score
+  - transaction-monitoring
+  - account-linkage
+  - high-risk-payout
+  required_evidence:
+  - fraud-escalation-runbook
+  - case-schema
+  - alert-triage-policy
+  severity: high
+  mode: advisory
+- key: segregated-duties-for-limit-and-payout-changes
+  name: Segregated Duties for Limit & Payout Changes
+  description: Changes to limits, payout destinations, settlement controls, or reserve policies require separation of duties
+    or higher approval.
+  triggers:
+  - payout-change
+  - risk-limit-change
+  - settlement-config-change
+  - admin-action
+  required_evidence:
+  - approval-matrix
+  - dual-control-log
+  - change-audit-samples
+  severity: high
+  mode: advisory
+- key: payment-instrument-scope-minimization
+  name: Payment Instrument Scope Minimization
+  description: The product stores the least payment instrument data it reasonably can and prefers tokenized or outsourced
+    handling where appropriate.
+  triggers:
+  - stores-payment-instrument
+  - checkout-flow
+  - vault-integration
+  - refund-processing
+  required_evidence:
+  - card-data-flow-map
+  - tokenization-design
+  - pci-scope-memo
+  severity: high
+  mode: advisory

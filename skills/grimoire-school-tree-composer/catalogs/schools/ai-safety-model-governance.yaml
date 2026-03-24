@@ -1,0 +1,119 @@
+key: ai-safety-model-governance
+name: AI Safety & Model Governance
+category: ai
+description: Control of model inventory, release gating, retrieval boundaries, and runtime safety policy for AI-assisted product
+  behavior.
+when_to_apply_signals:
+- AI
+- LLM
+- model
+- RAG
+- prompt
+- agent
+- inference
+- training
+common_archetypes:
+- ai-ml-application
+- enterprise-saas
+- consumer-web-app
+- content-publishing-platform
+- mobile-app-with-backend
+- cross-platform-app
+- analytics-dashboard
+- healthcare-clinical
+- fintech-payments
+- edtech-lms
+- govtech-public-sector
+regulatory_refs:
+- Regulation (EU) 2024/1689
+- NIST AI RMF 1.0
+wards:
+- key: model-inventory-and-versioning
+  name: Model Inventory & Versioning
+  description: Each deployed model, embedding model, reranker, safety filter, and prompt policy variant is inventoried and
+    tied to a versioned release decision.
+  triggers:
+  - model-inference
+  - model-training
+  - retrieval-pipeline
+  - ai-feature
+  required_evidence:
+  - model-registry-export
+  - release-manifest
+  - model-card-or-equivalent
+  severity: high
+  mode: advisory
+- key: evaluation-gates-before-release
+  name: Evaluation Gates Before Release
+  description: Model or prompt updates cross a declared evaluation bar for quality, safety, regressions, and cost before broad
+    rollout.
+  triggers:
+  - model-release
+  - prompt-change
+  - tooling-change
+  - policy-update
+  required_evidence:
+  - evaluation-suite
+  - regression-report
+  - release-approval-record
+  severity: high
+  mode: advisory
+- key: prompt-injection-and-tool-boundary
+  name: Prompt Injection & Tool Boundary
+  description: External content cannot directly authorize tool use, secret access, or privileged state changes without policy
+    mediation.
+  triggers:
+  - retrieves-external-content
+  - tool-calling
+  - browser-agent
+  - email-agent
+  required_evidence:
+  - tool-boundary-threat-model
+  - prompt-injection-test-cases
+  - policy-gate-design
+  severity: high
+  mode: sealed
+- key: grounding-and-citation-discipline
+  name: Grounding & Citation Discipline
+  description: Where factual correctness matters, AI outputs are grounded in approved sources or explicitly marked as ungrounded
+    generation.
+  triggers:
+  - answer-generation
+  - retrieval-pipeline
+  - report-drafting
+  - clinical-or-financial-assist
+  required_evidence:
+  - grounding-policy
+  - citation-rendering-examples
+  - factuality-eval-results
+  severity: medium
+  mode: advisory
+- key: runtime-safety-policy-enforcement
+  name: Runtime Safety Policy Enforcement
+  description: Refusal, redaction, rate limiting, and escalation policies are enforced at runtime, not left as optimistic
+    prompt prose.
+  triggers:
+  - model-inference
+  - chat-surface
+  - content-generation
+  - agent-run
+  required_evidence:
+  - runtime-policy-spec
+  - safety-test-results
+  - blocked-output-samples
+  severity: high
+  mode: advisory
+- key: model-rollback-and-kill-switch
+  name: Model Rollback & Kill Switch
+  description: Unsafe or degraded model behavior can be disabled, rolled back, or narrowed quickly without a full product
+    redeploy.
+  triggers:
+  - model-inference
+  - model-release
+  - safety-incident
+  required_evidence:
+  - kill-switch-design
+  - rollback-runbook
+  - feature-flag-config
+  severity: medium
+  mode: advisory

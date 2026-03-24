@@ -1,0 +1,111 @@
+key: content-integrity-editorial-governance
+name: Content Integrity & Editorial Governance
+category: product
+description: Attribution, editorial review, correction handling, and durable version history for content that is published,
+  shared, or relied upon.
+when_to_apply_signals:
+- content
+- publish
+- editorial
+- version history
+- author
+- knowledge base
+- docs
+common_archetypes:
+- content-publishing-platform
+- real-time-collaboration
+- consumer-web-app
+- edtech-lms
+- enterprise-saas
+- media-streaming-platform
+regulatory_refs:
+- Digital Services Act
+wards:
+- key: attribution-integrity
+  name: Attribution Integrity
+  description: Changes, comments, approvals, and published outputs preserve who did what, even after rebases, merges, imports,
+    or collaborative edits.
+  triggers:
+  - collaborative-edit
+  - content-publication
+  - comment-thread
+  - grade-change
+  required_evidence:
+  - attribution-model-spec
+  - merge-attribution-tests
+  - audit-sample-events
+  severity: high
+  mode: advisory
+- key: editorial-approval-workflow
+  name: Editorial Approval Workflow
+  description: Draft, review, approval, and publication states are explicit where correctness or brand/regulatory risk makes
+    ad hoc publishing unsafe.
+  triggers:
+  - content-publication
+  - policy-doc
+  - public-announcement
+  - learning-content
+  required_evidence:
+  - workflow-state-diagram
+  - approval-role-matrix
+  - publishing-tests
+  severity: medium
+  mode: advisory
+- key: version-history-nonrepudiation
+  name: Version History Non-Repudiation
+  description: Important content retains a durable history of versions and approvals so later disputes do not dissolve into
+    interpretive fan fiction.
+  triggers:
+  - document-edit
+  - policy-change
+  - knowledge-base-edit
+  - clinical-note-edit
+  required_evidence:
+  - versioning-design
+  - history-sample-records
+  - tamper-evidence-controls
+  severity: high
+  mode: advisory
+- key: correction-and-retraction-log
+  name: Correction & Retraction Log
+  description: Published content with material errors or withdrawals records what changed and why, rather than silently retconning
+    the public record.
+  triggers:
+  - content-publication
+  - news-item
+  - knowledge-base-article
+  - policy-doc
+  required_evidence:
+  - correction-policy
+  - retraction-workflow
+  - change-notice-examples
+  severity: medium
+  mode: advisory
+- key: generated-content-review
+  name: Generated Content Review
+  description: AI- or automation-generated drafts that can be published externally cross a review policy proportionate to
+    impact and audience.
+  triggers:
+  - ai-generated-draft
+  - content-publication
+  - public-summary-generation
+  required_evidence:
+  - review-policy
+  - draft-review-checklist
+  - sample-approved-artifacts
+  severity: medium
+  mode: advisory
+- key: takedown-policy-execution
+  name: Takedown Policy Execution
+  description: Content removal requests have discoverable criteria, execution paths, and evidence preservation rules.
+  triggers:
+  - content-takedown
+  - copyright-claim
+  - legal-complaint
+  - moderation-action
+  required_evidence:
+  - takedown-policy
+  - request-triage-runbook
+  - preservation-checklist
+  severity: medium
+  mode: advisory

@@ -1,0 +1,110 @@
+key: media-rights-and-distribution
+name: Media Rights & Distribution
+category: domain-specific
+description: Rights windows, captions, ad markers, takedowns, and delivery fallback for streamed or hosted media.
+when_to_apply_signals:
+- streaming
+- video
+- audio
+- DRM
+- captions
+- live stream
+- podcast
+- CDN
+common_archetypes:
+- media-streaming-platform
+- content-publishing-platform
+- consumer-web-app
+regulatory_refs:
+- Directive (EU) 2019/882
+wards:
+- key: rights-window-enforcement
+  name: Rights Window Enforcement
+  description: Availability windows, device restrictions, and contract-bound rights are enforced at playback and download
+    boundaries.
+  triggers:
+  - media-playback
+  - download-offline
+  - geo-availability
+  - subscription-entitlement
+  required_evidence:
+  - rights-matrix
+  - playback-entitlement-tests
+  - window-change-audit
+  severity: high
+  mode: advisory
+- key: caption-track-parity
+  name: Caption Track Parity
+  description: Captions, subtitles, and alternate tracks remain aligned with the published media versions and are not silently
+    orphaned by re-encodes.
+  triggers:
+  - video-content
+  - captioned-media
+  - transcode-job
+  - media-publication
+  required_evidence:
+  - caption-track-audit
+  - transcode-regression-tests
+  - accessibility-release-checklist
+  severity: medium
+  mode: advisory
+- key: ad-marker-integrity
+  name: Ad Marker Integrity
+  description: Ad cue points and sponsor markers are preserved through transcoding and playback analytics so delivery and
+    billing do not drift apart.
+  triggers:
+  - ad-insertion
+  - transcode-job
+  - analytics-event
+  - media-playback
+  required_evidence:
+  - marker-propagation-spec
+  - cue-point-tests
+  - billing-reconciliation-checks
+  severity: medium
+  mode: advisory
+- key: takedown-and-claim-workflow
+  name: Takedown & Claim Workflow
+  description: Copyright, rights, or policy takedowns have a traceable claim-to-action workflow with preservation of the disputed
+    asset and metadata.
+  triggers:
+  - content-takedown
+  - copyright-claim
+  - rights-dispute
+  - user-upload
+  required_evidence:
+  - claim-workflow
+  - asset-preservation-policy
+  - rights-review-checklist
+  severity: medium
+  mode: advisory
+- key: adaptive-bitrate-fallback
+  name: Adaptive Bitrate Fallback
+  description: Playback can degrade quality before it degrades availability, with clear recovery behavior on constrained or
+    unstable networks.
+  triggers:
+  - video-content
+  - audio-content
+  - live-stream
+  - low-bandwidth-client
+  required_evidence:
+  - abr-policy
+  - playback-test-results
+  - network-impairment-scenarios
+  severity: medium
+  mode: advisory
+- key: geo-rights-restrictions
+  name: Geo-Rights Restrictions
+  description: Where content rights are region-limited, region enforcement is aligned across browse, playback, download, and
+    support flows.
+  triggers:
+  - geo-availability
+  - media-playback
+  - download-offline
+  - catalog-browse
+  required_evidence:
+  - geo-rights-policy
+  - regional-entitlement-tests
+  - support-exception-rules
+  severity: medium
+  mode: advisory

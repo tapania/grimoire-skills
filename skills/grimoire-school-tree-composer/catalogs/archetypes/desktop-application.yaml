@@ -1,0 +1,44 @@
+archetype_key: desktop-application
+archetype_name: Desktop Application
+tier: mobile-and-cross-platform
+description: Electron/Tauri/native desktop app with filesystem access, OS integration, installers, and auto-updates.
+detection_signals:
+- desktop app
+- Electron
+- Tauri
+- Windows
+- macOS
+- Linux
+- installer
+- auto-update
+- code signing
+- tray icon
+- file system access
+- native integration
+- offline
+- local database
+- sideloading
+- updater
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- desktop-host-integration-safety
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- technical-constraints-architecture
+optional_school_keys:
+- mobile-lifecycle-device-experience
+- ai-safety-model-governance
+- records-retention-legal-hold
+- developer-experience-and-sdk-governance
+recommended_overlay_packs:
+- offline-first-cross-platform
+- ai-native-product
+recommended_mode_escalations:
+- desktop-host-integration-safety.auto-update-signature-validation
+notes: Desktop defaults should assume code-signing, updater integrity, local file exposure, and the possibility of OS-level
+  mischief.

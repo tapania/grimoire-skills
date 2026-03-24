@@ -1,0 +1,44 @@
+archetype_key: analytics-dashboard
+archetype_name: Analytics Dashboard
+tier: data-and-ai
+description: BI/metrics viewer with query performance, data freshness, access control, exports, and semantic correctness.
+detection_signals:
+- analytics dashboard
+- BI
+- KPI
+- metrics
+- reporting
+- charts
+- drill-down
+- filters
+- cohort analysis
+- segmentation
+- SQL
+- warehouse
+- semantic layer
+- data freshness
+- export CSV
+- lookbook
+default_school_keys:
+- identity-access-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- data-governance-quality-lineage
+- pipeline-processing-integrity
+- interoperability-portability
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+optional_school_keys:
+- compliance-auditability
+- human-oversight-decision-accountability
+- ranking-recommendation-integrity
+- ai-safety-model-governance
+- data-sovereignty-cross-border
+recommended_overlay_packs:
+- global-enterprise-platform
+- regulated-ai-high-impact
+recommended_mode_escalations: []
+notes: Dashboards are quiet liars when metric definitions, freshness, and access boundaries are sloppy. The defaults should
+  assume that risk upfront.

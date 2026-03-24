@@ -1,0 +1,133 @@
+key: compliance-auditability
+name: Compliance & Auditability
+category: core
+description: Traceable controls, durable audit evidence, exceptions handling, and review cadence for regulated or contract-bound
+  systems.
+when_to_apply_signals:
+- audit
+- SOC 2
+- ISO
+- PCI
+- HIPAA
+- FedRAMP
+- evidence
+- policy
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- mobile-game
+- multiplayer-game-server
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs:
+- NIST SP 800-53 Rev. 5
+wards:
+- key: control-mapping
+  name: Control Mapping
+  description: Each declared regulatory or contractual obligation maps to product controls, ownership, and evidence rather
+    than living as a generic policy statement.
+  triggers:
+  - regulated-domain
+  - contractual-control-set
+  - public-sector-sale
+  - audit-program
+  required_evidence:
+  - control-matrix
+  - ownership-register
+  - control-to-evidence-map
+  severity: medium
+  mode: advisory
+- key: immutable-audit-trail-for-sensitive-actions
+  name: Immutable Audit Trail for Sensitive Actions
+  description: High-risk actions have append-only or tamper-evident audit records with actor, timestamp, subject, and before/after
+    context where appropriate.
+  triggers:
+  - admin-action
+  - financial-state-change
+  - clinical-record-change
+  - role-escalation
+  - policy-change
+  required_evidence:
+  - audit-log-schema
+  - tamper-evidence-design
+  - audit-sample-records
+  severity: high
+  mode: sealed
+- key: evidence-traceability
+  name: Evidence Traceability
+  description: Required evidence artifacts are linkable to the feature or control they support and reproducible during review.
+  triggers:
+  - slice-review
+  - regulated-domain
+  - audit-program
+  - change-management
+  required_evidence:
+  - evidence-index
+  - artifact-retention-plan
+  - review-trace-samples
+  severity: medium
+  mode: advisory
+- key: exception-and-waiver-register
+  name: Exception & Waiver Register
+  description: Departures from policy are time-bounded, justified, approved, and discoverable instead of buried in chat logs
+    or tickets.
+  triggers:
+  - policy-exception
+  - temporary-bypass
+  - legacy-dependency
+  required_evidence:
+  - exception-register
+  - waiver-approval-record
+  - remediation-deadline-log
+  severity: medium
+  mode: advisory
+- key: periodic-control-review
+  name: Periodic Control Review
+  description: Controls that can decay over time—permissions, vendors, scanners, alerts, retention jobs—have a defined review
+    cadence and owner.
+  triggers:
+  - scheduled-review
+  - vendor-access
+  - permission-matrix
+  - alert-policy
+  required_evidence:
+  - review-calendar
+  - control-review-checklists
+  - attestation-records
+  severity: low
+  mode: advisory
+- key: external-communication-readiness
+  name: External Communication Readiness
+  description: The team can assemble regulator, auditor, customer, or incident disclosures from durable records without improvising
+    facts under pressure.
+  triggers:
+  - customer-security-review
+  - regulator-request
+  - incident-communication
+  - procurement-response
+  required_evidence:
+  - disclosure-pack-template
+  - responsibility-matrix
+  - evidence-binder-index
+  severity: medium
+  mode: advisory

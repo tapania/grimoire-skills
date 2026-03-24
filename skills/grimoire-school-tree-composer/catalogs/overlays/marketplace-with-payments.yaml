@@ -1,0 +1,32 @@
+key: marketplace-with-payments
+name: Marketplace with Payments
+description: For two-sided commerce products with pricing, inventory, seller onboarding, disputes, and payment flows.
+apply_when_signals:
+- marketplace
+- seller
+- checkout
+- inventory
+- payout
+- fees
+- refund
+- merchant
+recommended_school_keys:
+- commerce-marketplace-integrity
+- financial-controls-and-payments
+- identity-access-security
+- application-security
+- privacy-data-protection
+- monetization-consumer-protection
+- trust-safety-abuse
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+recommended_mode_escalations:
+- school_key: commerce-marketplace-integrity
+  ward_key: price-consistency
+  mode: sealed
+- school_key: financial-controls-and-payments
+  ward_key: idempotent-money-movement
+  mode: sealed
+notes: Good for e-commerce, creator marketplaces, services marketplaces, and any system that matches counterparties and moves
+  money.

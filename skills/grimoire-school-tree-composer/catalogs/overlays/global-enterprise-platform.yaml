@@ -1,0 +1,38 @@
+key: global-enterprise-platform
+name: Global Enterprise Platform
+description: For multi-tenant B2B products selling across regions with customer security reviews, RBAC, exports, and procurement
+  pressure.
+apply_when_signals:
+- multi-tenant
+- B2B
+- enterprise
+- workspace
+- SAML
+- SCIM
+- international customers
+- data residency
+recommended_school_keys:
+- multi-tenant-governance
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- compliance-auditability
+- interoperability-portability
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- accessibility-inclusive-design
+- internationalization-localization
+recommended_mode_escalations:
+- school_key: multi-tenant-governance
+  ward_key: tenant-isolation
+  mode: sealed
+- school_key: identity-access-security
+  ward_key: protected-surface-authentication
+  mode: sealed
+- school_key: data-sovereignty-cross-border
+  ward_key: region-binding-for-regulated-data
+  mode: sealed
+notes: Best default when a product is simultaneously multi-tenant, externally sold, and contractually scrutinized.

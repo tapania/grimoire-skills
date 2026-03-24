@@ -1,0 +1,40 @@
+archetype_key: multiplayer-game-server
+archetype_name: Multiplayer Game Server
+tier: games
+description: Authoritative multiplayer server with matchmaking, tick loops, state sync, latency compensation, and reporting.
+detection_signals:
+- multiplayer server
+- authoritative server
+- matchmaking
+- lobby
+- tick rate
+- state sync
+- netcode
+- latency compensation
+- dedicated server
+- regions
+- anti-cheat
+- MMR
+- ELO
+- player reporting
+- shards
+- game sessions
+default_school_keys:
+- identity-access-security
+- application-security
+- game-fair-play-and-live-ops
+- service-interface-and-runtime-governance
+- reliability-resilience
+- observability-incident-response
+- technical-constraints-architecture
+- data-governance-quality-lineage
+optional_school_keys:
+- trust-safety-abuse
+- privacy-data-protection
+- financial-controls-and-payments
+- supply-chain-dependency-governance
+recommended_overlay_packs:
+- developer-toolchain
+recommended_mode_escalations:
+- game-fair-play-and-live-ops.authoritative-competitive-state
+notes: Game servers live where latency, cheating, and state consistency engage in ritual combat.

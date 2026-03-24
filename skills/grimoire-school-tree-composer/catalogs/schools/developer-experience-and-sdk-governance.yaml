@@ -1,0 +1,109 @@
+key: developer-experience-and-sdk-governance
+name: Developer Experience & SDK Governance
+category: platform
+description: Semver, support matrices, examples, and dependency discipline for libraries, SDKs, plugins, and developer-facing
+  tools.
+when_to_apply_signals:
+- SDK
+- library
+- package
+- semver
+- developer tool
+- plugin
+- client library
+common_archetypes:
+- open-source-library-sdk
+- api-service-microservice
+- infrastructure-platform-tool
+- cli-tool
+- browser-extension
+- enterprise-saas
+regulatory_refs: []
+wards:
+- key: api-stability-contract
+  name: API Stability Contract
+  description: The project states what parts of its surface are stable, experimental, deprecated, or internal instead of letting
+    users infer policy by pain.
+  triggers:
+  - public-api
+  - sdk-surface
+  - plugin-api
+  - config-format
+  required_evidence:
+  - stability-policy
+  - surface-classification
+  - docs-examples
+  severity: high
+  mode: advisory
+- key: semver-and-release-discipline
+  name: SemVer & Release Discipline
+  description: Version numbers and release notes reflect compatibility impact and are not decorative numerology.
+  triggers:
+  - package-publish
+  - release-build
+  - sdk-surface-change
+  required_evidence:
+  - release-policy
+  - release-notes
+  - compatibility-checks
+  severity: medium
+  mode: advisory
+- key: supported-runtime-matrix
+  name: Supported Runtime Matrix
+  description: Supported languages, runtimes, browsers, OSes, and architecture versions are explicit and tested where compatibility
+    is claimed.
+  triggers:
+  - multi-runtime-support
+  - cross-browser-support
+  - package-publish
+  - desktop-installer
+  required_evidence:
+  - support-matrix
+  - compatibility-ci-results
+  - deprecation-notices
+  severity: medium
+  mode: advisory
+- key: minimal-dependency-surface
+  name: Minimal Dependency Surface
+  description: Reusable packages avoid unnecessary heavy transitive dependencies, global side effects, or surprise runtime
+    services.
+  triggers:
+  - package-publish
+  - dependency-addition
+  - cli-build
+  - sdk-release
+  required_evidence:
+  - dependency-surface-report
+  - transitive-dependency-review
+  - runtime-side-effect-audit
+  severity: medium
+  mode: advisory
+- key: docs-and-examples-synchronized-to-release
+  name: Docs & Examples Synchronized to Release
+  description: Reference docs and examples are versioned or checked so the published sample code still describes the released
+    artifact.
+  triggers:
+  - package-publish
+  - docs-release
+  - api-surface-change
+  required_evidence:
+  - docs-versioning-plan
+  - example-validation-tests
+  - release-checklist
+  severity: low
+  mode: advisory
+- key: deprecation-path-and-migration-guide
+  name: Deprecation Path & Migration Guide
+  description: Users receive migration guidance when important behaviors change, rather than just a cryptic changelog note
+    and a broken Monday.
+  triggers:
+  - deprecation
+  - major-release
+  - config-format-change
+  - api-removal
+  required_evidence:
+  - migration-guide
+  - deprecation-register
+  - compatibility-warning-samples
+  severity: medium
+  mode: advisory

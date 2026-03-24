@@ -1,0 +1,113 @@
+key: public-sector-accountability-and-procurement
+name: Public Sector Accountability & Procurement
+category: regulated
+description: Records, procurement, open standards, multilingual service delivery, and decision explainability for government-facing
+  systems.
+when_to_apply_signals:
+- government
+- public sector
+- FedRAMP
+- Section 508
+- procurement
+- civic
+- citizen
+- agency
+common_archetypes:
+- govtech-public-sector
+- enterprise-saas
+- content-publishing-platform
+- ai-ml-application
+regulatory_refs:
+- FedRAMP
+- NIST SP 800-53 Rev. 5
+- Section 508
+wards:
+- key: records-retention-and-foia-readiness
+  name: Records Retention & FOIA Readiness
+  description: Public records, notices, and decision artifacts are retained and searchable enough to satisfy public-records
+    and disclosure obligations.
+  triggers:
+  - public-record
+  - citizen-notification
+  - case-management
+  - decision-record
+  required_evidence:
+  - retention-schedule
+  - searchability-spec
+  - records-response-runbook
+  severity: high
+  mode: advisory
+- key: procurement-traceability
+  name: Procurement Traceability
+  description: Security, accessibility, and hosting claims made during procurement are traceable to implemented controls and
+    durable evidence.
+  triggers:
+  - procurement-response
+  - security-questionnaire
+  - public-sector-sale
+  required_evidence:
+  - procurement-control-map
+  - evidence-binder
+  - claim-verification-checklist
+  severity: medium
+  mode: advisory
+- key: section508-and-en301549-alignment
+  name: Section 508 / EN 301 549 Alignment
+  description: Accessibility evidence can be produced in the forms public procurement actually asks for, not just as good
+    intentions and screenshots.
+  triggers:
+  - public-sector-sale
+  - user-interface
+  - document-export
+  - vpats-or-equivalent
+  required_evidence:
+  - accessibility-conformance-report
+  - vpats-or-equivalent
+  - manual-test-results
+  severity: high
+  mode: advisory
+- key: multilingual-public-service-obligation
+  name: Multilingual Public Service Obligation
+  description: Critical public instructions, notices, and service journeys are localized for the languages the service is
+    expected to support.
+  triggers:
+  - citizen-notification
+  - public-portal
+  - legal-terms-content
+  - service-application-flow
+  required_evidence:
+  - supported-language-policy
+  - critical-journey-translation-audit
+  - localization-governance-plan
+  severity: medium
+  mode: advisory
+- key: open-standards-preference
+  name: Open Standards Preference
+  description: Public interfaces, records, and integrations prefer documented standards over vendor lock-in unless procurement
+    or law dictates otherwise.
+  triggers:
+  - public-api
+  - data-export
+  - public-record
+  - cross-agency-integration
+  required_evidence:
+  - standards-selection-rationale
+  - interface-spec
+  - interop-test-results
+  severity: medium
+  mode: advisory
+- key: citizen-notice-and-explanation
+  name: Citizen Notice & Explanation
+  description: When the system affects access to a public service, users receive understandable notice of status, decisions,
+    and next steps.
+  triggers:
+  - eligibility-decision
+  - benefit-status-change
+  - application-denial
+  - automated-decision
+  required_evidence:
+  - decision-notice-template
+  - plain-language-review
+  - status-transition-messages
+  severity: high
+  mode: advisory

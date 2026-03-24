@@ -1,0 +1,133 @@
+key: internationalization-localization
+name: Internationalization & Localization
+category: core
+description: Language, script, locale, directionality, and culturally variant content support built into the system rather
+  than patched in later.
+when_to_apply_signals:
+- multilingual
+- localization
+- translation
+- i18n
+- RTL
+- global
+- locale
+- currency
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: unicode-end-to-end
+  name: Unicode End-to-End
+  description: All text handling paths—from input to storage to rendering to search—preserve Unicode correctly without lossy
+    normalization surprises.
+  triggers:
+  - accepts-user-input
+  - stores-text
+  - search-index
+  - document-export
+  required_evidence:
+  - text-handling-spec
+  - unicode-test-suite
+  - encoding-boundary-audit
+  severity: high
+  mode: advisory
+- key: locale-aware-formatting
+  name: Locale-Aware Formatting
+  description: Dates, times, currencies, numbers, names, addresses, and measurement units render using locale rules rather
+    than hard-coded defaults.
+  triggers:
+  - date-display
+  - currency-display
+  - invoice
+  - analytics-chart
+  - address-form
+  required_evidence:
+  - locale-formatting-guidelines
+  - formatting-test-matrix
+  - region-sample-screens
+  severity: medium
+  mode: advisory
+- key: translation-fallback-and-key-completeness
+  name: Translation Fallback & Key Completeness
+  description: Missing translations fall back safely; translation keys are versioned and completeness is visible before release.
+  triggers:
+  - localized-copy
+  - translation-key
+  - release-build
+  - email-template
+  required_evidence:
+  - translation-key-inventory
+  - fallback-policy
+  - locale-completeness-report
+  severity: medium
+  mode: advisory
+- key: bidirectional-and-rtl-support
+  name: Bidirectional & RTL Support
+  description: Layouts, truncation, cursoring, icons, and mixed-script text behave correctly in right-to-left and bidirectional
+    contexts where supported.
+  triggers:
+  - rtl-locale
+  - user-interface
+  - rich-text
+  - document-export
+  required_evidence:
+  - rtl-ui-audit
+  - bidi-rendering-tests
+  - locale-visual-review
+  severity: medium
+  mode: advisory
+- key: locale-safe-search-and-sorting
+  name: Locale-Safe Search & Sorting
+  description: Search, filtering, tokenization, casing, and sorting rules account for language-specific behavior rather than
+    assuming ASCII or English.
+  triggers:
+  - search-index
+  - autocomplete
+  - sort-order
+  - name-directory
+  required_evidence:
+  - collation-spec
+  - multilingual-search-tests
+  - search-analysis-config
+  severity: medium
+  mode: advisory
+- key: localized-legal-support-and-notice-content
+  name: Localized Legal, Support & Notice Content
+  description: Critical user-facing notices, billing copy, consent dialogs, and support instructions are localized for the
+    markets where they are binding.
+  triggers:
+  - legal-terms-content
+  - billing-notice
+  - consent-flow
+  - support-center
+  required_evidence:
+  - market-content-matrix
+  - legal-localization-review
+  - critical-copy-translation-checklist
+  severity: medium
+  mode: advisory

@@ -1,0 +1,36 @@
+archetype_key: open-source-library-sdk
+archetype_name: Open Source Library / SDK
+tier: developer-and-infrastructure-tools
+description: Reusable package published to registries with stable public API, semver discipline, minimal deps, and docs.
+detection_signals:
+- SDK
+- library
+- package
+- open source
+- registry
+- npm
+- PyPI
+- crate
+- gem
+- maven
+- semver
+- API stability
+- backwards compatibility
+- developer experience
+- integration
+- public API
+default_school_keys:
+- application-security
+- developer-experience-and-sdk-governance
+- interoperability-portability
+- technical-constraints-architecture
+- supply-chain-dependency-governance
+optional_school_keys:
+- command-line-and-automation-discipline
+- service-interface-and-runtime-governance
+- privacy-data-protection
+- compliance-auditability
+recommended_overlay_packs:
+- developer-toolchain
+recommended_mode_escalations: []
+notes: For libraries, uptime matters less than API stability, compatibility, and not detonating someone else's supply chain.

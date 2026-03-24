@@ -1,0 +1,110 @@
+key: collaboration-integrity
+name: Collaboration Integrity
+category: domain-specific
+description: Consistency, attribution, sharing, and recovery controls for multi-user real-time or async collaborative systems.
+when_to_apply_signals:
+- real-time
+- collaboration
+- presence
+- shared editing
+- CRDT
+- OT
+- comments
+- coauthoring
+common_archetypes:
+- real-time-collaboration
+- enterprise-saas
+- content-publishing-platform
+- edtech-lms
+regulatory_refs: []
+wards:
+- key: conflict-resolution-contract
+  name: Conflict Resolution Contract
+  description: The product declares how concurrent edits merge, reject, or serialize so correctness is not left to emergent
+    folklore.
+  triggers:
+  - collaborative-edit
+  - offline-edit
+  - sync-engine
+  - shared-canvas
+  required_evidence:
+  - merge-strategy-spec
+  - concurrency-test-suite
+  - edge-case-regression-cases
+  severity: high
+  mode: advisory
+- key: presence-state-expiry
+  name: Presence State Expiry
+  description: Presence, typing, locks, and ephemeral collaboration signals expire safely and do not linger as zombie state
+    after disconnects.
+  triggers:
+  - presence-indicator
+  - typing-indicator
+  - soft-lock
+  - websocket-session
+  required_evidence:
+  - presence-ttl-design
+  - disconnect-recovery-tests
+  - stale-state-monitoring
+  severity: medium
+  mode: advisory
+- key: offline-merge-recovery
+  name: Offline Merge Recovery
+  description: Offline or partitioned edits reconcile without silent data loss and preserve enough context for users to resolve
+    irreconcilable conflicts.
+  triggers:
+  - offline-edit
+  - sync-engine
+  - mobile-os-lifecycle
+  - cross-device-edit
+  required_evidence:
+  - offline-sync-spec
+  - conflict-resolution-ui-tests
+  - replay-recovery-results
+  severity: high
+  mode: advisory
+- key: permissioned-sharing-boundaries
+  name: Permissioned Sharing Boundaries
+  description: Comments, links, embeds, and shared workspaces enforce viewing and editing rights consistently across direct
+    and inherited access paths.
+  triggers:
+  - shared-link
+  - workspace-share
+  - comment-thread
+  - embed-view
+  required_evidence:
+  - sharing-permission-matrix
+  - link-access-tests
+  - inheritance-boundary-audit
+  severity: high
+  mode: advisory
+- key: change-feed-replayability
+  name: Change Feed Replayability
+  description: The system can reconstruct ordered change history closely enough to debug collaboration bugs and repair corrupted
+    replicas.
+  triggers:
+  - event-stream
+  - collaborative-edit
+  - replica-sync
+  - audit-request
+  required_evidence:
+  - change-feed-schema
+  - replay-runbook
+  - replica-rebuild-test-results
+  severity: medium
+  mode: advisory
+- key: authorship-durable-through-import-export
+  name: Authorship Durable Through Import/Export
+  description: Imports, exports, conversions, and rebases preserve authorship and timestamps where the product represents
+    them as meaningful facts.
+  triggers:
+  - data-import
+  - document-export
+  - format-conversion
+  - collaborative-edit
+  required_evidence:
+  - conversion-mapping-spec
+  - authorship-preservation-tests
+  - sample-roundtrip-artifacts
+  severity: medium
+  mode: advisory

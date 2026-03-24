@@ -1,0 +1,571 @@
+- key: enterprise-saas
+  name: Enterprise SaaS
+  tier: web-applications
+  signals:
+  - multi-tenant
+  - SaaS
+  - B2B
+  - enterprise
+  - organization
+  - workspace
+  - tenant
+  - seat-based pricing
+  - subscription
+  - RBAC
+  - role-based access
+  - SSO
+  - single sign-on
+  - SAML
+  - SCIM
+  - audit log
+- key: consumer-web-app
+  name: Consumer Web App
+  tier: web-applications
+  signals:
+  - consumer
+  - B2C
+  - social feed
+  - followers
+  - likes
+  - comments
+  - user-generated content
+  - UGC
+  - profiles
+  - direct messages
+  - sharing
+  - viral
+  - referrals
+  - moderation
+  - report abuse
+  - block user
+- key: internal-tool-backoffice
+  name: Internal Tool / Back-Office
+  tier: web-applications
+  signals:
+  - internal tool
+  - back-office
+  - admin dashboard
+  - ops console
+  - support console
+  - staff-only
+  - impersonation
+  - manual override
+  - runbook
+  - customer support
+  - admin actions
+  - data viewer
+  - operations
+  - on-call
+  - escalation
+- key: ecommerce-platform
+  name: E-Commerce Platform
+  tier: web-applications
+  signals:
+  - checkout
+  - shopping cart
+  - orders
+  - order management
+  - inventory
+  - SKU
+  - product catalog
+  - payments
+  - payment gateway
+  - refunds
+  - chargeback
+  - shipping
+  - tax calculation
+  - promo code
+  - discount
+  - coupon
+- key: real-time-collaboration
+  name: Real-Time Collaboration
+  tier: web-applications
+  signals:
+  - real-time collaboration
+  - collaborative editing
+  - live cursors
+  - presence
+  - shared document
+  - concurrent editing
+  - CRDT
+  - operational transform
+  - OT
+  - WebSocket
+  - multiplayer editor
+  - comments
+  - mentions
+  - version history
+  - conflict resolution
+- key: content-publishing-platform
+  name: Content / Publishing Platform
+  tier: web-applications
+  signals:
+  - CMS
+  - content model
+  - editorial workflow
+  - drafts
+  - publish
+  - preview
+  - SEO
+  - sitemap
+  - markdown
+  - WYSIWYG
+  - content versioning
+  - revisions
+  - taxonomy
+  - tags
+  - categories
+  - static generation
+- key: mobile-app-with-backend
+  name: Mobile App with Backend
+  tier: mobile-and-cross-platform
+  signals:
+  - iOS
+  - Android
+  - React Native
+  - Flutter
+  - mobile app
+  - push notifications
+  - deep links
+  - offline mode
+  - sync
+  - background fetch
+  - API backend
+  - app store
+  - Google Play
+  - crash reporting
+  - feature flags
+  - remote config
+- key: progressive-web-app
+  name: Progressive Web App
+  tier: mobile-and-cross-platform
+  signals:
+  - PWA
+  - progressive web app
+  - service worker
+  - offline-first
+  - cache strategy
+  - workbox
+  - web app manifest
+  - add to home screen
+  - installable
+  - background sync
+  - push notifications
+  - lighthouse
+  - responsive
+  - app shell
+  - cache-first
+- key: desktop-application
+  name: Desktop Application
+  tier: mobile-and-cross-platform
+  signals:
+  - desktop app
+  - Electron
+  - Tauri
+  - Windows
+  - macOS
+  - Linux
+  - installer
+  - auto-update
+  - code signing
+  - tray icon
+  - file system access
+  - native integration
+  - offline
+  - local database
+  - sideloading
+  - updater
+- key: cross-platform-app
+  name: Cross-Platform App
+  tier: mobile-and-cross-platform
+  signals:
+  - cross-platform
+  - single codebase
+  - web + mobile
+  - web + desktop
+  - universal app
+  - shared components
+  - platform adapters
+  - monorepo
+  - React Native Web
+  - Flutter web
+  - Electron + mobile
+  - feature parity
+  - platform-specific behavior
+  - shared state
+  - platform testing matrix
+  - design system
+- key: browser-game
+  name: Browser Game
+  tier: games
+  signals:
+  - browser game
+  - WebGL
+  - Canvas
+  - HTML5 game
+  - game loop
+  - frame rate
+  - sprites
+  - shader
+  - leaderboard
+  - high score
+  - save game
+  - itch.io
+  - asset bundle
+  - input handling
+  - casual game
+  - web audio
+- key: mobile-game
+  name: Mobile Game
+  tier: games
+  signals:
+  - Unity
+  - mobile game
+  - in-app purchase
+  - IAP
+  - rewarded ads
+  - ad mediation
+  - gacha
+  - loot box
+  - daily login
+  - energy system
+  - leaderboard
+  - analytics
+  - ARPU
+  - Google Play Billing
+  - StoreKit
+  - app store review
+- key: multiplayer-game-server
+  name: Multiplayer Game Server
+  tier: games
+  signals:
+  - multiplayer server
+  - authoritative server
+  - matchmaking
+  - lobby
+  - tick rate
+  - state sync
+  - netcode
+  - latency compensation
+  - dedicated server
+  - regions
+  - anti-cheat
+  - MMR
+  - ELO
+  - player reporting
+  - shards
+  - game sessions
+- key: cli-tool
+  name: CLI Tool
+  tier: developer-and-infrastructure-tools
+  signals:
+  - CLI
+  - command line
+  - terminal
+  - subcommand
+  - flags
+  - stdout
+  - stderr
+  - exit code
+  - pipe
+  - shell completion
+  - single binary
+  - brew install
+  - apt install
+  - man page
+  - non-interactive
+  - CI
+- key: api-service-microservice
+  name: API Service / Microservice
+  tier: developer-and-infrastructure-tools
+  signals:
+  - microservice
+  - REST API
+  - gRPC
+  - service mesh
+  - Kubernetes
+  - API gateway
+  - OpenAPI
+  - Swagger
+  - protobuf
+  - endpoints
+  - idempotency
+  - circuit breaker
+  - rate limiting
+  - timeouts
+  - distributed tracing
+  - SLO
+- key: open-source-library-sdk
+  name: Open Source Library / SDK
+  tier: developer-and-infrastructure-tools
+  signals:
+  - SDK
+  - library
+  - package
+  - open source
+  - registry
+  - npm
+  - PyPI
+  - crate
+  - gem
+  - maven
+  - semver
+  - API stability
+  - backwards compatibility
+  - developer experience
+  - integration
+  - public API
+- key: browser-extension
+  name: Browser Extension
+  tier: developer-and-infrastructure-tools
+  signals:
+  - browser extension
+  - Chrome extension
+  - Firefox addon
+  - Safari extension
+  - Manifest V3
+  - content script
+  - background service worker
+  - permissions
+  - host permissions
+  - webRequest
+  - extension popup
+  - devtools extension
+  - store review
+  - cross-browser
+  - extension update
+  - CSP
+- key: infrastructure-platform-tool
+  name: Infrastructure / Platform Tool
+  tier: developer-and-infrastructure-tools
+  signals:
+  - Terraform provider
+  - Kubernetes operator
+  - K8s controller
+  - CRD
+  - reconcile loop
+  - infrastructure as code
+  - declarative config
+  - drift detection
+  - idempotent
+  - CI plugin
+  - GitHub Actions
+  - build tool
+  - Helm
+  - provider auth
+  - state management
+  - error recovery
+- key: data-pipeline-etl
+  name: Data Pipeline / ETL
+  tier: data-and-ai
+  signals:
+  - ETL
+  - data pipeline
+  - Airflow
+  - Dagster
+  - dbt
+  - Spark
+  - Flink
+  - Kafka
+  - streaming
+  - batch job
+  - data lake
+  - data warehouse
+  - schema evolution
+  - backfill
+  - CDC
+  - lineage
+- key: ai-ml-application
+  name: AI/ML Application
+  tier: data-and-ai
+  signals:
+  - AI
+  - ML
+  - LLM
+  - inference
+  - RAG
+  - retrieval augmented generation
+  - embeddings
+  - vector database
+  - prompt
+  - agent
+  - tool use
+  - fine-tuning
+  - model versioning
+  - evaluation
+  - hallucination
+  - guardrails
+  - prompt injection
+  - token cost
+- key: analytics-dashboard
+  name: Analytics Dashboard
+  tier: data-and-ai
+  signals:
+  - analytics dashboard
+  - BI
+  - KPI
+  - metrics
+  - reporting
+  - charts
+  - drill-down
+  - filters
+  - cohort analysis
+  - segmentation
+  - SQL
+  - warehouse
+  - semantic layer
+  - data freshness
+  - export CSV
+  - lookbook
+- key: fintech-payments
+  name: Fintech / Payments
+  tier: regulated-domains
+  signals:
+  - fintech
+  - payments
+  - transactions
+  - ledger
+  - wallet
+  - payouts
+  - settlement
+  - reconciliation
+  - PCI
+  - PCI-DSS
+  - card payments
+  - ACH
+  - SEPA
+  - KYC
+  - AML
+  - KYB
+  - fraud detection
+  - chargeback
+- key: healthcare-clinical
+  name: Healthcare / Clinical
+  tier: regulated-domains
+  signals:
+  - healthcare
+  - clinical
+  - patient
+  - EHR
+  - EMR
+  - PHI
+  - HIPAA
+  - HITECH
+  - patient portal
+  - telemedicine
+  - provider
+  - clinic
+  - lab results
+  - prescriptions
+  - FHIR
+  - HL7
+  - consent
+  - medical record
+- key: edtech-lms
+  name: EdTech / LMS
+  tier: regulated-domains
+  signals:
+  - LMS
+  - course
+  - assignment
+  - quiz
+  - assessment
+  - gradebook
+  - roster
+  - students
+  - teachers
+  - FERPA
+  - COPPA
+  - progress tracking
+  - SCORM
+  - LTI
+  - proctoring
+  - academic integrity
+  - classroom
+  - modules
+- key: govtech-public-sector
+  name: GovTech / Public Sector
+  tier: regulated-domains
+  signals:
+  - government
+  - public sector
+  - civic portal
+  - benefits
+  - permits
+  - licenses
+  - citizen portal
+  - Section 508
+  - FedRAMP
+  - NIST 800-53
+  - FISMA
+  - procurement
+  - data sovereignty
+  - multilingual
+  - public records
+  - FOIA
+  - open data
+  - identity verification
+- key: iot-platform
+  name: IoT Platform
+  tier: specialized
+  signals:
+  - IoT
+  - device management
+  - fleet
+  - telemetry
+  - MQTT
+  - CoAP
+  - edge gateway
+  - device provisioning
+  - device certificates
+  - OTA updates
+  - firmware
+  - digital twin
+  - sensor data
+  - commands
+  - offline operation
+  - constrained bandwidth
+  - device authentication
+- key: embedded-system
+  name: Embedded System
+  tier: specialized
+  signals:
+  - firmware
+  - embedded
+  - microcontroller
+  - RTOS
+  - bare metal
+  - interrupts
+  - UART
+  - SPI
+  - I2C
+  - watchdog
+  - real-time
+  - deterministic
+  - memory constrained
+  - no malloc
+  - bootloader
+  - JTAG
+  - flash memory
+- key: media-streaming-platform
+  name: Media / Streaming Platform
+  tier: specialized
+  signals:
+  - streaming
+  - live stream
+  - VOD
+  - video platform
+  - podcast hosting
+  - HLS
+  - MPEG-DASH
+  - ABR
+  - transcoding
+  - CDN
+  - DRM
+  - widevine
+  - fairplay
+  - playback
+  - buffering
+  - content moderation
+  - livestream chat
+  - creator

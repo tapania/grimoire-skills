@@ -1,0 +1,45 @@
+archetype_key: content-publishing-platform
+archetype_name: Content / Publishing Platform
+tier: web-applications
+description: CMS/blog/docs platform with editorial workflow, content modeling, versioning, caching, and SEO.
+detection_signals:
+- CMS
+- content model
+- editorial workflow
+- drafts
+- publish
+- preview
+- SEO
+- sitemap
+- markdown
+- WYSIWYG
+- content versioning
+- revisions
+- taxonomy
+- tags
+- categories
+- static generation
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- content-integrity-editorial-governance
+- trust-safety-abuse
+- ranking-recommendation-integrity
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+optional_school_keys:
+- monetization-consumer-protection
+- media-rights-and-distribution
+- ai-safety-model-governance
+- ai-content-provenance-and-ip
+- public-sector-accountability-and-procurement
+recommended_overlay_packs:
+- global-consumer-platform
+- global-media-platform
+- ai-native-product
+recommended_mode_escalations: []
+notes: Publishing systems need editorial and takedown discipline, not just a CMS with some buttons taped on.

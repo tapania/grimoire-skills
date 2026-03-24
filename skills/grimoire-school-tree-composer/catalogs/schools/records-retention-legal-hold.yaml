@@ -1,0 +1,113 @@
+key: records-retention-legal-hold
+name: Records Retention & Legal Hold
+category: operations
+description: Retention schedules, legal hold, searchable archives, and proof of deletion across live and derived data stores.
+when_to_apply_signals:
+- legal hold
+- retention
+- archive
+- e-discovery
+- public records
+- audit
+common_archetypes:
+- enterprise-saas
+- fintech-payments
+- healthcare-clinical
+- govtech-public-sector
+- content-publishing-platform
+- analytics-dashboard
+- ai-ml-application
+- edtech-lms
+regulatory_refs:
+- GDPR
+- HIPAA
+- FERPA
+wards:
+- key: retention-schedule-declared
+  name: Retention Schedule Declared
+  description: Records with legal, financial, clinical, or contractual significance have declared retention periods and disposal
+    rules by class.
+  triggers:
+  - persists-data
+  - regulated-record
+  - audit-log
+  - document-export
+  required_evidence:
+  - retention-classification
+  - retention-schedule
+  - record-class-inventory
+  severity: medium
+  mode: advisory
+- key: legal-hold-overrides-deletion
+  name: Legal Hold Overrides Deletion
+  description: Legal hold or preservation requirements can suspend ordinary deletion paths for affected records without hand-editing
+    databases in panic mode.
+  triggers:
+  - legal-hold
+  - account-deletion
+  - retention-job
+  - case-management
+  required_evidence:
+  - legal-hold-design
+  - hold-application-tests
+  - preservation-runbook
+  severity: high
+  mode: advisory
+- key: archive-readability-and-format-durability
+  name: Archive Readability & Format Durability
+  description: Archived records remain readable and attributable over time rather than decaying into proprietary compost.
+  triggers:
+  - archive-storage
+  - document-export
+  - public-record
+  - regulatory-report
+  required_evidence:
+  - archive-format-policy
+  - reader-compatibility-tests
+  - sample-restored-records
+  severity: medium
+  mode: advisory
+- key: discovery-searchability
+  name: Discovery Searchability
+  description: Retained records can be searched and scoped for investigation, litigation, or audit without heroic manual reconstruction.
+  triggers:
+  - archive-storage
+  - audit-request
+  - legal-hold
+  - customer-dispute
+  required_evidence:
+  - search-index-spec
+  - discovery-runbook
+  - query-scope-examples
+  severity: medium
+  mode: advisory
+- key: proof-of-deletion
+  name: Proof of Deletion
+  description: Where deletion is promised or required, the system can show what was removed, what was exempt, and what residual
+    copies remain by design.
+  triggers:
+  - account-deletion
+  - retention-job
+  - data-subject-request
+  - backup-job
+  required_evidence:
+  - deletion-proof-schema
+  - residual-copy-policy
+  - deletion-audit-examples
+  severity: medium
+  mode: advisory
+- key: chain-of-custody-for-exports
+  name: Chain of Custody for Exports
+  description: Sensitive record exports and evidence bundles preserve who requested them, who prepared them, and where they
+    went.
+  triggers:
+  - data-export
+  - audit-request
+  - legal-request
+  - customer-dispute
+  required_evidence:
+  - export-request-log
+  - delivery-tracking-record
+  - custody-checklist
+  severity: medium
+  mode: advisory

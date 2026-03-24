@@ -1,0 +1,29 @@
+key: public-sector-multilingual
+name: Public Sector Multilingual
+description: For citizen-facing or procurement-heavy public systems that must survive accessibility review, language obligations,
+  and records scrutiny.
+apply_when_signals:
+- government
+- agency
+- public portal
+- citizen
+- procurement
+- FOIA
+- '508'
+- multilingual
+recommended_school_keys:
+- public-sector-accountability-and-procurement
+- accessibility-inclusive-design
+- internationalization-localization
+- privacy-data-protection
+- data-sovereignty-cross-border
+- records-retention-legal-hold
+- compliance-auditability
+- reliability-resilience
+- observability-incident-response
+- identity-access-security
+recommended_mode_escalations:
+- school_key: data-sovereignty-cross-border
+  ward_key: region-binding-for-regulated-data
+  mode: sealed
+notes: This is the 'someone will ask for the paper trail and it had better exist' pack.

@@ -1,0 +1,115 @@
+key: ranking-recommendation-integrity
+name: Ranking & Recommendation Integrity
+category: product
+description: Governance for search, recommendation, feed ranking, featured placement, and auto-complete systems that shape
+  user visibility and choice.
+when_to_apply_signals:
+- ranking
+- recommendation
+- feed
+- search
+- autocomplete
+- featured placement
+- sort by relevance
+common_archetypes:
+- consumer-web-app
+- ecommerce-platform
+- media-streaming-platform
+- content-publishing-platform
+- edtech-lms
+- ai-ml-application
+- govtech-public-sector
+regulatory_refs:
+- Digital Services Act
+- Regulation (EU) 2024/1689
+wards:
+- key: featured-placement-labeling
+  name: Featured Placement Labeling
+  description: Sponsored, boosted, or administratively featured results are labeled so users can distinguish ranking logic
+    from paid or manual placement.
+  triggers:
+  - search-results
+  - feed-ranking
+  - marketplace-listing
+  - content-promotion
+  required_evidence:
+  - labeling-policy
+  - ranking-surface-audit
+  - sponsored-placement-tests
+  severity: medium
+  mode: advisory
+- key: ranking-input-governance
+  name: Ranking Input Governance
+  description: The signals that materially affect ranking are inventoried and reviewed so hidden proxies do not smuggle in
+    prohibited or low-quality behavior.
+  triggers:
+  - feed-ranking
+  - search-results
+  - recommendation-engine
+  - fraud-score
+  required_evidence:
+  - ranking-signal-register
+  - feature-review-log
+  - signal-ablation-analysis
+  severity: medium
+  mode: advisory
+- key: user-visible-ranking-explanation
+  name: User-Visible Ranking Explanation
+  description: Where rankings materially affect user outcomes, the product provides understandable explanation or disclosure
+    of the principal factors involved.
+  triggers:
+  - feed-ranking
+  - recommendation-engine
+  - eligibility-sort
+  - marketplace-listing
+  required_evidence:
+  - explanation-copy
+  - surface-scope-inventory
+  - policy-review
+  severity: medium
+  mode: advisory
+- key: safe-autocomplete-and-suggestion-controls
+  name: Safe Autocomplete & Suggestion Controls
+  description: Autocomplete and suggestions avoid amplifying abuse, private data leakage, or prohibited terms without reviewable
+    safeguards.
+  triggers:
+  - autocomplete
+  - typeahead
+  - search-suggestion
+  - chat-suggestion
+  required_evidence:
+  - suggestion-policy
+  - blocked-term-tests
+  - leakage-review-notes
+  severity: medium
+  mode: advisory
+- key: reindex-rollforward-and-rollback
+  name: Reindex Rollforward & Rollback
+  description: Search and ranking changes have rollout and rollback plans so a bad reindex does not silently scramble discovery
+    for everyone at once.
+  triggers:
+  - search-index
+  - ranking-model-release
+  - relevance-tuning
+  - feature-flag
+  required_evidence:
+  - reindex-plan
+  - rollback-checklist
+  - quality-regression-report
+  severity: medium
+  mode: advisory
+- key: feedback-loop-abuse-resistance
+  name: Feedback Loop Abuse Resistance
+  description: Ranking and recommendation systems resist trivial gaming through fake engagement, click farms, seller collusion,
+    or coordinated brigading.
+  triggers:
+  - feed-ranking
+  - recommendation-engine
+  - marketplace-ranking
+  - leaderboard-write
+  required_evidence:
+  - abuse-threat-model
+  - gaming-detection-metrics
+  - intervention-playbook
+  severity: high
+  mode: advisory

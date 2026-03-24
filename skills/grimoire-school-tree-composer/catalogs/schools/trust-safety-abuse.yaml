@@ -1,0 +1,120 @@
+key: trust-safety-abuse
+name: Trust, Safety & Abuse Prevention
+category: product
+description: Cross-cutting controls for harassment, spam, illegal content, ban evasion, coordinated abuse, and user safety
+  operations.
+when_to_apply_signals:
+- moderation
+- abuse
+- report
+- spam
+- block user
+- UGC
+- marketplace
+- social
+- community
+common_archetypes:
+- consumer-web-app
+- content-publishing-platform
+- ecommerce-platform
+- media-streaming-platform
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- edtech-lms
+- browser-extension
+regulatory_refs:
+- Digital Services Act
+wards:
+- key: report-block-and-mute-paths
+  name: Report, Block & Mute Paths
+  description: Users and operators have basic safety levers—reporting, blocking, muting, and scoped enforcement—on the surfaces
+    where abuse occurs.
+  triggers:
+  - user-generated-content
+  - direct-messaging
+  - multiplayer-chat
+  - seller-messaging
+  required_evidence:
+  - safety-surface-map
+  - reporting-flow-spec
+  - enforcement-action-list
+  severity: high
+  mode: advisory
+- key: rate-limit-and-anti-automation
+  name: Rate Limit & Anti-Automation
+  description: Systems exposed to abuse apply rate limits, friction, or bot-detection aligned to the cost of the underlying
+    action.
+  triggers:
+  - public-facing
+  - signup-flow
+  - content-submit
+  - chat-send
+  - search-endpoint
+  required_evidence:
+  - abuse-threshold-policy
+  - rate-limit-config
+  - bot-defense-test-cases
+  severity: high
+  mode: advisory
+- key: moderator-evidence-chain
+  name: Moderator Evidence Chain
+  description: Moderation decisions retain enough evidence, timestamps, and actor context to support internal review or appeal
+    without preserving unnecessary private data forever.
+  triggers:
+  - moderation-action
+  - content-takedown
+  - account-ban
+  - seller-suspension
+  required_evidence:
+  - moderation-audit-schema
+  - evidence-retention-policy
+  - appeal-review-checklist
+  severity: medium
+  mode: advisory
+- key: illegal-content-escalation
+  name: Illegal Content Escalation
+  description: Severe or legally reportable abuse categories have escalation routes, response roles, and preservation rules
+    before frantic improvisation begins.
+  triggers:
+  - user-generated-content
+  - report-abuse
+  - law-enforcement-request
+  - violent-threat
+  required_evidence:
+  - escalation-runbook
+  - category-severity-matrix
+  - preservation-guidelines
+  severity: high
+  mode: advisory
+- key: ban-evasion-resistance
+  name: Ban Evasion Resistance
+  description: Enforcement design considers obvious ban-evasion loops so the same abusive actor cannot immediately re-enter
+    with a new shell account.
+  triggers:
+  - account-ban
+  - signup-flow
+  - seller-onboarding
+  - multiplayer-matchmaking
+  required_evidence:
+  - ban-evasion-threat-model
+  - re-entry-controls
+  - repeat-abuse-metrics
+  severity: medium
+  mode: advisory
+- key: minor-safety-defaults
+  name: Minor Safety Defaults
+  description: Products used by minors or mixed-age audiences default young users toward safer visibility, messaging, discovery,
+    and monetization settings.
+  triggers:
+  - minors-users
+  - social-graph
+  - direct-messaging
+  - content-recommendation
+  - in-app-purchase
+  required_evidence:
+  - minor-safety-policy
+  - age-tier-config
+  - safety-default-tests
+  severity: high
+  mode: advisory

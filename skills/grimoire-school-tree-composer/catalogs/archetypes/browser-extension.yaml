@@ -1,0 +1,39 @@
+archetype_key: browser-extension
+archetype_name: Browser Extension
+tier: developer-and-infrastructure-tools
+description: Chrome/Firefox/Safari extension with content scripts, permissions, CSP, store review constraints, and updates.
+detection_signals:
+- browser extension
+- Chrome extension
+- Firefox addon
+- Safari extension
+- Manifest V3
+- content script
+- background service worker
+- permissions
+- host permissions
+- webRequest
+- extension popup
+- devtools extension
+- store review
+- cross-browser
+- extension update
+- CSP
+default_school_keys:
+- extension-permissions-and-browser-boundaries
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- supply-chain-dependency-governance
+- observability-incident-response
+optional_school_keys:
+- identity-access-security
+- developer-experience-and-sdk-governance
+- trust-safety-abuse
+recommended_overlay_packs:
+- global-consumer-platform
+recommended_mode_escalations:
+- extension-permissions-and-browser-boundaries.content-script-boundary
+notes: Extensions sit in the browser's arteries. The defaults should assume permission scope and page-boundary accidents are
+  existential, not decorative.

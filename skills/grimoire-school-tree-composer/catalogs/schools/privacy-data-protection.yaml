@@ -1,0 +1,133 @@
+key: privacy-data-protection
+name: Privacy & Data Protection
+category: core
+description: Classification, minimization, consent, rights handling, and privacy-safe operational behavior for personal data.
+when_to_apply_signals:
+- PII
+- personal data
+- user profile
+- tracking
+- analytics
+- consent
+- data deletion
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- media-streaming-platform
+regulatory_refs:
+- GDPR
+wards:
+- key: data-classification-and-tagging
+  name: Data Classification & Tagging
+  description: Personal, sensitive, regulated, and public data are classified so storage, logging, export, and retention controls
+    can act on them automatically.
+  triggers:
+  - stores-pii
+  - data-export
+  - log-output
+  - analytics-event
+  required_evidence:
+  - data-classification-schema
+  - field-inventory
+  - tag-propagation-tests
+  severity: high
+  mode: advisory
+- key: minimization-and-purpose-limitation
+  name: Minimization & Purpose Limitation
+  description: Only data needed for the declared product purpose is collected and reused; secondary uses are explicitly justified.
+  triggers:
+  - stores-pii
+  - collects-profile-data
+  - analytics-tracking
+  - uses-third-party-sdk
+  required_evidence:
+  - data-purpose-register
+  - field-necessity-review
+  - sdk-data-disclosure-matrix
+  severity: medium
+  mode: advisory
+- key: retention-and-deletion-discipline
+  name: Retention & Deletion Discipline
+  description: Data has declared retention periods, deletion paths, and handling for backups, caches, search indexes, and
+    derived artifacts.
+  triggers:
+  - persists-data
+  - stores-pii
+  - search-index
+  - backup-job
+  required_evidence:
+  - retention-schedule
+  - deletion-flow-spec
+  - deletion-verification-results
+  severity: high
+  mode: advisory
+- key: data-subject-rights-operability
+  name: Data Subject Rights Operability
+  description: Access, correction, export, objection, and deletion requests can be executed accurately within the supported
+    jurisdictions and product model.
+  triggers:
+  - stores-pii
+  - user-profile
+  - data-export
+  - account-deletion
+  required_evidence:
+  - rights-handling-runbook
+  - request-fulfillment-tests
+  - export-format-spec
+  severity: medium
+  mode: advisory
+- key: privacy-safe-logging-and-debugging
+  name: Privacy-Safe Logging & Debugging
+  description: PII and secrets are excluded, masked, or access-controlled in logs, traces, analytics events, crash reports,
+    and support tooling.
+  triggers:
+  - log-output
+  - trace-span
+  - crash-report
+  - support-tooling
+  - analytics-event
+  required_evidence:
+  - logging-redaction-policy
+  - sample-redacted-events
+  - operator-access-audit
+  severity: high
+  mode: advisory
+- key: consent-and-legal-basis-controls
+  name: Consent & Legal Basis Controls
+  description: Tracking, marketing, data sharing, and sensitive processing flows declare and enforce their legal basis, including
+    consent where required.
+  triggers:
+  - analytics-tracking
+  - targeted-advertising
+  - uses-third-party-sdk
+  - sensitive-data-processing
+  required_evidence:
+  - legal-basis-register
+  - consent-flow-spec
+  - consent-revocation-tests
+  severity: high
+  mode: advisory

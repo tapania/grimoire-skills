@@ -1,0 +1,47 @@
+archetype_key: healthcare-clinical
+archetype_name: Healthcare / Clinical
+tier: regulated-domains
+description: Clinical systems (EHR, patient portals, telemedicine) handling PHI with HIPAA/HITECH obligations and safety risks.
+detection_signals:
+- healthcare
+- clinical
+- patient
+- EHR
+- EMR
+- PHI
+- HIPAA
+- HITECH
+- patient portal
+- telemedicine
+- provider
+- clinic
+- lab results
+- prescriptions
+- FHIR
+- HL7
+- consent
+- medical record
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- compliance-auditability
+- healthcare-clinical-safety-and-phi
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- accessibility-inclusive-design
+- internationalization-localization
+optional_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- data-governance-quality-lineage
+- public-sector-accountability-and-procurement
+recommended_overlay_packs:
+- healthcare-clinical-ai
+- regulated-ai-high-impact
+recommended_mode_escalations:
+- healthcare-clinical-safety-and-phi.clinical-audit-trail
+- data-sovereignty-cross-border.region-binding-for-regulated-data
+notes: Clinical software must optimize for patient safety and evidence, not just feature velocity and cheerful dashboards.

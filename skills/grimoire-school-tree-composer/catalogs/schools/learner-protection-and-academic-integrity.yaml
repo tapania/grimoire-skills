@@ -1,0 +1,112 @@
+key: learner-protection-and-academic-integrity
+name: Learner Protection & Academic Integrity
+category: regulated
+description: Education-record privacy, accommodation delivery, assessment integrity, and transparent proctoring or academic
+  enforcement.
+when_to_apply_signals:
+- student
+- course
+- grade
+- assessment
+- FERPA
+- COPPA
+- LMS
+- quiz
+common_archetypes:
+- edtech-lms
+- consumer-web-app
+- enterprise-saas
+- ai-ml-application
+regulatory_refs:
+- FERPA
+- COPPA
+wards:
+- key: ferpa-scope-control
+  name: FERPA Scope Control
+  description: Education records and related identifiers are handled with role-appropriate access and disclosure rules tied
+    to the institution's model.
+  triggers:
+  - education-record
+  - gradebook
+  - student-profile
+  - counselor-notes
+  required_evidence:
+  - education-record-access-matrix
+  - disclosure-policy
+  - role-review-log
+  severity: high
+  mode: advisory
+- key: coppa-parental-consent
+  name: COPPA Parental Consent
+  description: Where children under 13 are in scope, collection and feature access paths enforce parental consent and age-appropriate
+    defaults.
+  triggers:
+  - minors-users
+  - signup-flow
+  - student-profile
+  - analytics-tracking
+  required_evidence:
+  - age-gating-design
+  - parental-consent-flow
+  - child-data-inventory
+  severity: high
+  mode: advisory
+- key: grade-change-audit
+  name: Grade Change Audit
+  description: Grade, completion, certification, and credit-affecting changes preserve before/after state, actor identity,
+    and approval context.
+  triggers:
+  - grade-change
+  - course-completion
+  - certificate-issuance
+  - admin-action
+  required_evidence:
+  - grade-audit-schema
+  - change-sample-records
+  - approval-policy
+  severity: high
+  mode: advisory
+- key: assessment-submission-attribution
+  name: Assessment Submission Attribution
+  description: Assessment submissions, attempts, and timing preserve authorship and anti-tamper evidence proportional to stakes.
+  triggers:
+  - assessment-submission
+  - quiz-attempt
+  - exam-upload
+  - discussion-post
+  required_evidence:
+  - submission-integrity-design
+  - attempt-audit-samples
+  - tamper-test-results
+  severity: medium
+  mode: advisory
+- key: accommodation-delivery
+  name: Accommodation Delivery
+  description: Approved timing, format, assistive-tech, and presentation accommodations are actually represented in the delivery
+    path, not just in policy prose.
+  triggers:
+  - assessment-delivery
+  - course-content
+  - video-content
+  - deadline-policy
+  required_evidence:
+  - accommodation-matrix
+  - delivery-tests
+  - assistive-tech-compatibility-results
+  severity: medium
+  mode: advisory
+- key: proctoring-transparency-and-appeal
+  name: Proctoring Transparency & Appeal
+  description: Remote proctoring, suspicious-behavior flags, or academic-integrity automation disclose their behavior and
+    support contest or review paths.
+  triggers:
+  - remote-proctoring
+  - behavior-flag
+  - academic-integrity-case
+  - ai-plagiarism-check
+  required_evidence:
+  - proctoring-notice
+  - appeal-workflow
+  - flag-review-guidelines
+  severity: medium
+  mode: advisory

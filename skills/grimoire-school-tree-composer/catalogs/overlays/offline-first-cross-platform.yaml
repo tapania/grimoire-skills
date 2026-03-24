@@ -1,0 +1,22 @@
+key: offline-first-cross-platform
+name: Offline-First Cross-Platform
+description: For products that promise usable behavior across mobile, PWA, desktop, or edge while connectivity comes and goes.
+apply_when_signals:
+- offline-first
+- sync
+- PWA
+- mobile
+- desktop
+- field app
+- intermittent connectivity
+recommended_school_keys:
+- technical-constraints-architecture
+- mobile-lifecycle-device-experience
+- pwa-offline-and-cache-governance
+- desktop-host-integration-safety
+- reliability-resilience
+- observability-incident-response
+- data-governance-quality-lineage
+- identity-access-security
+recommended_mode_escalations: []
+notes: Use when the product must work in tunnels, planes, hospitals, warehouses, or the general chaos field of reality.

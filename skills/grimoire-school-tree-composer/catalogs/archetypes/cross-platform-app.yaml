@@ -1,0 +1,47 @@
+archetype_key: cross-platform-app
+archetype_name: Cross-Platform App
+tier: mobile-and-cross-platform
+description: Single codebase targeting web + mobile + desktop with shared state and platform adapters.
+detection_signals:
+- cross-platform
+- single codebase
+- web + mobile
+- web + desktop
+- universal app
+- shared components
+- platform adapters
+- monorepo
+- React Native Web
+- Flutter web
+- Electron + mobile
+- feature parity
+- platform-specific behavior
+- shared state
+- platform testing matrix
+- design system
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- mobile-lifecycle-device-experience
+- desktop-host-integration-safety
+- pwa-offline-and-cache-governance
+- technical-constraints-architecture
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+optional_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- records-retention-legal-hold
+- data-sovereignty-cross-border
+recommended_overlay_packs:
+- offline-first-cross-platform
+- global-consumer-platform
+- ai-native-product
+recommended_mode_escalations:
+- desktop-host-integration-safety.auto-update-signature-validation
+notes: Cross-platform defaults should assume that every abstraction leaks eventually and that shared code does not absolve
+  platform-specific responsibility.

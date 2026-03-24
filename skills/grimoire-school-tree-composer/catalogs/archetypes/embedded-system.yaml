@@ -1,0 +1,42 @@
+archetype_key: embedded-system
+archetype_name: Embedded System
+tier: specialized
+description: Firmware/RTOS software on constrained hardware with hard real-time constraints, memory limits, and safety-critical
+  failure modes.
+detection_signals:
+- firmware
+- embedded
+- microcontroller
+- RTOS
+- bare metal
+- interrupts
+- UART
+- SPI
+- I2C
+- watchdog
+- real-time
+- deterministic
+- memory constrained
+- no malloc
+- bootloader
+- JTAG
+- flash memory
+default_school_keys:
+- device-edge-and-embedded-safety
+- application-security
+- technical-constraints-architecture
+- supply-chain-dependency-governance
+- reliability-resilience
+- observability-incident-response
+optional_school_keys:
+- identity-access-security
+- compliance-auditability
+- developer-experience-and-sdk-governance
+recommended_overlay_packs:
+- connected-device-platform
+recommended_mode_escalations:
+- device-edge-and-embedded-safety.secure-boot-and-signed-firmware
+- device-edge-and-embedded-safety.no-dynamic-allocation-in-critical-path
+- technical-constraints-architecture.declared-architectural-invariants
+notes: Embedded systems live under physics, timing, and memory budgets. The defaults should not pretend a web-app mentality
+  can negotiate with those.

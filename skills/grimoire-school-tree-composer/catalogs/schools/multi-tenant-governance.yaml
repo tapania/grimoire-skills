@@ -1,0 +1,98 @@
+key: multi-tenant-governance
+name: Multi-Tenant Governance
+category: domain-specific
+description: Structural controls for products that host multiple customer organizations or workspaces in the same system.
+when_to_apply_signals:
+- multi-tenant
+- organization
+- workspace
+- B2B
+- SaaS
+- shared infrastructure
+- tenant
+- seat-based pricing
+common_archetypes:
+- enterprise-saas
+- analytics-dashboard
+- ai-ml-application
+- content-publishing-platform
+regulatory_refs: []
+wards:
+- key: tenant-isolation
+  name: Tenant Data Isolation
+  description: Every storage, cache, search, export, log, and background job path enforces tenant scoping; one tenant must
+    never observe another tenant's data.
+  triggers:
+  - multi-tenant
+  - data-access
+  - cache-read
+  - search-index
+  - data-export
+  - log-output
+  required_evidence:
+  - isolation-strategy-doc
+  - tenant-scoping-audit
+  - cross-tenant-test-suite
+  severity: high
+  mode: sealed
+- key: tenant-context-propagation
+  name: Tenant Context Propagation
+  description: Logs, traces, metrics, alerts, and support tooling preserve tenant context without exposing it on public or
+    cross-tenant surfaces.
+  triggers:
+  - log-output
+  - trace-span
+  - metrics-emission
+  - support-tooling
+  - error-display
+  required_evidence:
+  - observability-schema
+  - sample-telemetry-events
+  - support-tool-boundary-review
+  severity: medium
+  mode: advisory
+- key: tenant-scoped-search-and-export
+  name: Tenant-Scoped Search and Export
+  description: Search indexes, saved filters, exports, and reporting queries are partitioned or filtered so tenant boundaries
+    survive caching and aggregation layers.
+  triggers:
+  - search-index
+  - analytics-query
+  - data-export
+  - background-job
+  required_evidence:
+  - search-scoping-design
+  - export-boundary-tests
+  - reporting-query-audit
+  severity: high
+  mode: advisory
+- key: invite-boundary-control
+  name: Invite & Sharing Boundary Control
+  description: Invites, shared links, guest access, and domain-based auto-join flows must not silently cross tenant boundaries
+    or escalate access.
+  triggers:
+  - user-invite
+  - shared-link
+  - external-collaboration
+  - organization-membership
+  required_evidence:
+  - sharing-boundary-spec
+  - invite-abuse-test-cases
+  - membership-transition-audit
+  severity: medium
+  mode: advisory
+- key: delegated-admin-guardrails
+  name: Delegated Admin Guardrails
+  description: Customer admins can manage only their own tenant scope; super-admin and support impersonation paths are separately
+    controlled and audited.
+  triggers:
+  - admin-surface
+  - support-tooling
+  - impersonation-flow
+  - settings-change
+  required_evidence:
+  - admin-boundary-matrix
+  - impersonation-audit-log-samples
+  - break-glass-runbook
+  severity: medium
+  mode: advisory

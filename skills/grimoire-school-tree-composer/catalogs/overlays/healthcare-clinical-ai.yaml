@@ -1,0 +1,30 @@
+key: healthcare-clinical-ai
+name: Healthcare / Clinical AI
+description: For patient-facing or clinician-facing systems where PHI, clinical auditability, and assistive AI intersect.
+apply_when_signals:
+- patient
+- clinical
+- PHI
+- telemedicine
+- diagnosis assist
+- triage
+- HIPAA
+recommended_school_keys:
+- healthcare-clinical-safety-and-phi
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- privacy-data-protection
+- compliance-auditability
+- records-retention-legal-hold
+- accessibility-inclusive-design
+- internationalization-localization
+- reliability-resilience
+- observability-incident-response
+recommended_mode_escalations:
+- school_key: healthcare-clinical-safety-and-phi
+  ward_key: clinical-audit-trail
+  mode: sealed
+- school_key: ai-safety-model-governance
+  ward_key: prompt-injection-and-tool-boundary
+  mode: sealed
+notes: Best for patient portals, clinician copilots, documentation aids, and telehealth systems.

@@ -1,0 +1,132 @@
+key: supply-chain-dependency-governance
+name: Supply Chain & Dependency Governance
+category: operations
+description: Software composition, provenance, third-party review, and remediation discipline for dependencies and build inputs.
+when_to_apply_signals:
+- dependency
+- SDK
+- open source
+- package
+- SBOM
+- vendor
+- build provenance
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs:
+- Regulation (EU) 2024/2847
+wards:
+- key: sbom-generation-and-retention
+  name: SBOM Generation & Retention
+  description: Builds generate a software bill of materials or equivalent component inventory that can be tied to released
+    artifacts.
+  triggers:
+  - release-build
+  - package-publish
+  - deployment-pipeline
+  - desktop-installer
+  required_evidence:
+  - sbom-artifacts
+  - release-manifest
+  - artifact-index
+  severity: medium
+  mode: advisory
+- key: dependency-risk-review
+  name: Dependency Risk Review
+  description: New dependencies and SDKs are reviewed for maintenance health, privilege, data access, and blast radius instead
+    of being pasted in by vibes.
+  triggers:
+  - dependency-addition
+  - uses-third-party-sdk
+  - browser-extension-permission
+  - native-module
+  required_evidence:
+  - dependency-review-template
+  - approval-record
+  - vendor-risk-notes
+  severity: medium
+  mode: advisory
+- key: signed-build-provenance
+  name: Signed Build Provenance
+  description: Release artifacts can be traced back to a controlled build process and are signed or attested where the platform
+    supports it.
+  triggers:
+  - release-build
+  - package-publish
+  - ota-update
+  - desktop-installer
+  required_evidence:
+  - build-attestation
+  - artifact-signing-policy
+  - signature-verification-results
+  severity: high
+  mode: advisory
+- key: vulnerability-remediation-sla
+  name: Vulnerability Remediation SLA
+  description: Known vulnerabilities in shipped dependencies are triaged and remediated against defined severity windows rather
+    than 'eventually, probably.'
+  triggers:
+  - vulnerability-scan
+  - dependency-update
+  - runtime-image
+  required_evidence:
+  - vulnerability-policy
+  - triage-queue-export
+  - remediation-age-report
+  severity: medium
+  mode: advisory
+- key: third-party-data-and-permission-review
+  name: Third-Party Data & Permission Review
+  description: SDKs, vendors, and hosted components that collect data or require privileges disclose exactly what they can
+    see and do.
+  triggers:
+  - uses-third-party-sdk
+  - vendor-access
+  - browser-extension-permission
+  - analytics-tracking
+  required_evidence:
+  - sdk-data-inventory
+  - permission-review-matrix
+  - vendor-dpa-or-contract-notes
+  severity: high
+  mode: advisory
+- key: license-compatibility-check
+  name: License Compatibility Check
+  description: Distributed artifacts and monetized products check that dependency licenses are compatible with the delivery
+    and business model.
+  triggers:
+  - package-publish
+  - commercial-distribution
+  - open-source-release
+  required_evidence:
+  - license-scan-results
+  - license-approval-record
+  - attribution-notice-bundle
+  severity: medium
+  mode: advisory

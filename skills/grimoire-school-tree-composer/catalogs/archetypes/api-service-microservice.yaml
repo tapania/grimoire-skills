@@ -1,0 +1,43 @@
+archetype_key: api-service-microservice
+archetype_name: API Service / Microservice
+tier: developer-and-infrastructure-tools
+description: HTTP/gRPC service in a mesh or API gateway environment with contract/versioning, resilience, and observability.
+detection_signals:
+- microservice
+- REST API
+- gRPC
+- service mesh
+- Kubernetes
+- API gateway
+- OpenAPI
+- Swagger
+- protobuf
+- endpoints
+- idempotency
+- circuit breaker
+- rate limiting
+- timeouts
+- distributed tracing
+- SLO
+default_school_keys:
+- identity-access-security
+- application-security
+- service-interface-and-runtime-governance
+- interoperability-portability
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- technical-constraints-architecture
+optional_school_keys:
+- privacy-data-protection
+- data-governance-quality-lineage
+- compliance-auditability
+- records-retention-legal-hold
+- developer-experience-and-sdk-governance
+recommended_overlay_packs:
+- developer-toolchain
+- global-enterprise-platform
+recommended_mode_escalations:
+- identity-access-security.protected-surface-authentication
+notes: API services need honest contracts about retries, errors, and timeouts. Otherwise they become distributed folklore
+  engines.

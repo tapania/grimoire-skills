@@ -1,0 +1,106 @@
+key: data-sovereignty-cross-border
+name: Data Sovereignty & Cross-Border Transfer
+category: core
+description: Region-aware handling of data location, support access, subprocessors, and transfer mechanisms.
+when_to_apply_signals:
+- data residency
+- EU
+- sovereignty
+- cross-border
+- region
+- government
+- subprocessor
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- ecommerce-platform
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- govtech-public-sector
+- iot-platform
+- media-streaming-platform
+- mobile-app-with-backend
+- cross-platform-app
+- content-publishing-platform
+regulatory_refs:
+- GDPR
+- NIS2
+wards:
+- key: region-binding-for-regulated-data
+  name: Region Binding for Regulated Data
+  description: Data classes with residency requirements are bound to approved regions for primary storage, indexing, caching,
+    and backup.
+  triggers:
+  - stores-pii
+  - stores-phi
+  - stores-financial-records
+  - data-residency-claim
+  - backup-job
+  required_evidence:
+  - region-binding-matrix
+  - storage-topology-diagram
+  - backup-residency-audit
+  severity: high
+  mode: sealed
+- key: transfer-mechanism-recordkeeping
+  name: Transfer Mechanism Recordkeeping
+  description: Cross-border transfers document their legal mechanism, recipients, and data classes rather than occurring as
+    implicit platform behavior.
+  triggers:
+  - cross-border-data-transfer
+  - vendor-access
+  - subprocessor
+  - support-tooling
+  required_evidence:
+  - transfer-register
+  - vendor-data-flow-map
+  - jurisdiction-review-memo
+  severity: medium
+  mode: advisory
+- key: support-access-jurisdiction-controls
+  name: Support Access Jurisdiction Controls
+  description: Operational access from other regions is mediated, approved, logged, and limited to the minimum data needed
+    to diagnose issues.
+  triggers:
+  - support-tooling
+  - vendor-access
+  - break-glass-access
+  - log-output
+  required_evidence:
+  - support-access-policy
+  - approval-workflow
+  - support-access-audit-log
+  severity: medium
+  mode: advisory
+- key: subprocessor-location-inventory
+  name: Subprocessor Location Inventory
+  description: Third parties that store, process, or observe regulated data are inventoried with location, purpose, and contractual
+    controls.
+  triggers:
+  - uses-third-party-sdk
+  - subprocessor
+  - third-party-integration
+  - cloud-service
+  required_evidence:
+  - subprocessor-register
+  - vendor-contract-checklist
+  - data-sharing-matrix
+  severity: medium
+  mode: advisory
+- key: jurisdiction-aware-backup-and-dr
+  name: Jurisdiction-Aware Backup & Disaster Recovery
+  description: Failover, backup restore, and disaster recovery plans do not silently move regulated data into disallowed regions
+    during emergencies.
+  triggers:
+  - backup-job
+  - restore-operation
+  - disaster-recovery-plan
+  - regional-failover
+  required_evidence:
+  - dr-topology-doc
+  - restore-test-results
+  - regional-failover-review
+  severity: medium
+  mode: advisory

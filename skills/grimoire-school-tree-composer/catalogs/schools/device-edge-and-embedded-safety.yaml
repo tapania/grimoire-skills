@@ -1,0 +1,110 @@
+key: device-edge-and-embedded-safety
+name: Device, Edge & Embedded Safety
+category: platform
+description: Device identity, safe update, watchdog behavior, and constrained operation for connected devices and embedded
+  software.
+when_to_apply_signals:
+- device
+- firmware
+- edge
+- RTOS
+- watchdog
+- OTA
+- telemetry
+- embedded
+common_archetypes:
+- iot-platform
+- embedded-system
+- desktop-application
+regulatory_refs:
+- Regulation (EU) 2024/2847
+- NIST SP 800-53 Rev. 5
+wards:
+- key: secure-boot-and-signed-firmware
+  name: Secure Boot & Signed Firmware
+  description: Only firmware or update payloads signed by approved authorities can execute on the device where the threat
+    model requires trust at boot.
+  triggers:
+  - device-boot
+  - firmware-build
+  - ota-update
+  - secure-element
+  required_evidence:
+  - boot-chain-design
+  - signing-policy
+  - firmware-verification-tests
+  severity: high
+  mode: sealed
+- key: ota-rollback-safety
+  name: OTA Rollback Safety
+  description: Remote updates can fail, pause, or roll back without bricking devices or leaving them half-updated in the field.
+  triggers:
+  - ota-update
+  - device-restart
+  - firmware-migration
+  required_evidence:
+  - ota-state-machine
+  - rollback-test-results
+  - field-recovery-runbook
+  severity: high
+  mode: advisory
+- key: device-identity-and-attestation
+  name: Device Identity & Attestation
+  description: Devices and edge nodes carry unique identities or equivalent proof so fleet operations do not trust anonymous
+    impersonators.
+  triggers:
+  - device-authentication
+  - fleet-enrollment
+  - telemetry-ingest
+  - command-dispatch
+  required_evidence:
+  - device-identity-design
+  - enrollment-flow
+  - attestation-verification-results
+  severity: high
+  mode: advisory
+- key: watchdog-and-failsafe-behavior
+  name: Watchdog & Failsafe Behavior
+  description: Critical loops define what happens when software stalls, resources exhaust, or connectivity disappears; the
+    answer is not 'shrug elegantly.'
+  triggers:
+  - watchdog-timer
+  - critical-control-loop
+  - connectivity-loss
+  - sensor-read-failure
+  required_evidence:
+  - failsafe-design
+  - fault-injection-test-results
+  - recovery-timing-report
+  severity: high
+  mode: advisory
+- key: no-dynamic-allocation-in-critical-path
+  name: No Dynamic Allocation in Critical Path
+  description: Critical real-time paths avoid unbounded allocation or collection patterns that can violate timing or stability
+    budgets.
+  triggers:
+  - critical-control-loop
+  - interrupt-handler
+  - rtos-task
+  - frame-budget
+  required_evidence:
+  - memory-allocation-policy
+  - heap-usage-audit
+  - timing-test-results
+  severity: high
+  mode: sealed
+- key: bandwidth-and-store-forward-budget
+  name: Bandwidth & Store-and-Forward Budget
+  description: Telemetry, commands, and media respect constrained links and define store-and-forward behavior for offline
+    periods.
+  triggers:
+  - telemetry-ingest
+  - command-dispatch
+  - offline-operation
+  - low-bandwidth-link
+  required_evidence:
+  - bandwidth-budget
+  - queue-retention-policy
+  - offline-recovery-tests
+  severity: medium
+  mode: advisory

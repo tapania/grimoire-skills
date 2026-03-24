@@ -1,0 +1,114 @@
+key: commerce-marketplace-integrity
+name: Commerce & Marketplace Integrity
+category: domain-specific
+description: Price, inventory, seller, and fulfillment controls that keep commerce systems from drifting into legal and operational
+  nonsense.
+when_to_apply_signals:
+- checkout
+- inventory
+- marketplace
+- seller
+- cart
+- order
+- SKU
+- pricing
+common_archetypes:
+- ecommerce-platform
+- consumer-web-app
+- enterprise-saas
+- media-streaming-platform
+regulatory_refs:
+- Digital Services Act
+- PSD2
+- PCI DSS v4.0.1
+wards:
+- key: price-consistency
+  name: Price Consistency
+  description: The price, currency, discount, and fee context shown during browsing and cart review must match what is authorized
+    and captured at checkout, or fail explicitly.
+  triggers:
+  - pricing-page
+  - cart-state
+  - checkout-flow
+  - promotion-engine
+  required_evidence:
+  - pricing-state-machine
+  - cart-price-regression-tests
+  - promotion-audit-cases
+  severity: high
+  mode: sealed
+- key: inventory-state-integrity
+  name: Inventory State Integrity
+  description: Inventory deductions, reservations, releases, and oversell handling are modeled explicitly rather than relying
+    on wishful concurrency.
+  triggers:
+  - inventory-write
+  - cart-reservation
+  - order-placement
+  - fulfillment-update
+  required_evidence:
+  - inventory-state-machine
+  - oversell-test-cases
+  - reservation-timeout-policy
+  severity: high
+  mode: advisory
+- key: checkout-idempotency
+  name: Checkout Idempotency
+  description: Retries, refreshes, duplicate taps, and webhook replays do not create duplicate orders or ambiguous payment/order
+    relationships.
+  triggers:
+  - checkout-flow
+  - payment-callback
+  - order-placement
+  - queue-processing
+  required_evidence:
+  - idempotency-key-design
+  - duplicate-order-tests
+  - payment-order-link-audit
+  severity: high
+  mode: advisory
+- key: seller-verification-and-policy-scope
+  name: Seller Verification & Policy Scope
+  description: Marketplace seller onboarding and ongoing status reflect the goods, regions, and representations the seller
+    is allowed to make.
+  triggers:
+  - seller-onboarding
+  - marketplace-listing
+  - payout-setup
+  - seller-policy-change
+  required_evidence:
+  - seller-verification-checklist
+  - category-policy-matrix
+  - seller-status-audit
+  severity: medium
+  mode: advisory
+- key: fulfillment-status-audit
+  name: Fulfillment Status Audit
+  description: Order and delivery status transitions are durable and attributable so support, refunds, and disputes can reconstruct
+    what happened.
+  triggers:
+  - fulfillment-update
+  - shipment-tracking
+  - return-processing
+  - support-tooling
+  required_evidence:
+  - order-status-model
+  - status-change-audit-samples
+  - dispute-resolution-runbook
+  severity: medium
+  mode: advisory
+- key: restricted-goods-policy
+  name: Restricted Goods Policy
+  description: Catalog, listing, and payment flows encode rules for prohibited or age-restricted goods rather than outsourcing
+    all judgment to support tickets.
+  triggers:
+  - catalog-management
+  - marketplace-listing
+  - checkout-flow
+  - seller-onboarding
+  required_evidence:
+  - restricted-goods-policy
+  - listing-review-rules
+  - region-policy-matrix
+  severity: medium
+  mode: advisory

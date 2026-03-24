@@ -1,0 +1,27 @@
+key: ai-native-product
+name: AI-Native Product
+description: For products where model behavior is central to user value rather than a peripheral convenience feature.
+apply_when_signals:
+- AI
+- LLM
+- agent
+- RAG
+- assistant
+- copilot
+- model
+- prompt
+recommended_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ai-content-provenance-and-ip
+- privacy-data-protection
+- data-governance-quality-lineage
+- observability-incident-response
+- supply-chain-dependency-governance
+- accessibility-inclusive-design
+- internationalization-localization
+recommended_mode_escalations:
+- school_key: ai-safety-model-governance
+  ward_key: prompt-injection-and-tool-boundary
+  mode: sealed
+notes: A strong default for assistants, copilot features, generation workflows, and agentic systems.

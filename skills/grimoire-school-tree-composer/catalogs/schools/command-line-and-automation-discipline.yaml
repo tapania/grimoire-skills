@@ -1,0 +1,105 @@
+key: command-line-and-automation-discipline
+name: Command Line & Automation Discipline
+category: platform
+description: Deterministic output, exit-code stability, shell safety, and no-surprise behavior for CLI and automation tools.
+when_to_apply_signals:
+- CLI
+- command line
+- stdout
+- stderr
+- exit code
+- shell
+- automation
+- script
+common_archetypes:
+- cli-tool
+- infrastructure-platform-tool
+- open-source-library-sdk
+regulatory_refs: []
+wards:
+- key: deterministic-output
+  name: Deterministic Output
+  description: Given the same inputs and environment, the tool's machine-readable output is stable enough for scripts and
+    tests to rely on.
+  triggers:
+  - cli-command
+  - machine-readable-output
+  - config-file-read
+  required_evidence:
+  - output-contract-spec
+  - golden-file-tests
+  - nondeterminism-audit
+  severity: high
+  mode: advisory
+- key: stable-exit-codes
+  name: Stable Exit Codes
+  description: Exit codes map to documented failure classes so automation can make sane decisions without scraping prose.
+  triggers:
+  - cli-command
+  - batch-script
+  - ci-step
+  required_evidence:
+  - exit-code-matrix
+  - failure-mode-tests
+  - docs-examples
+  severity: medium
+  mode: advisory
+- key: machine-readable-output-contract
+  name: Machine-Readable Output Contract
+  description: Structured output modes have schema or field stability expectations and avoid mixing diagnostics into data
+    channels.
+  triggers:
+  - machine-readable-output
+  - json-output
+  - yaml-output
+  - stdout-data
+  required_evidence:
+  - output-schema
+  - channel-separation-tests
+  - compatibility-notes
+  severity: medium
+  mode: advisory
+- key: no-hidden-network-calls
+  name: No Hidden Network Calls
+  description: Commands that reach the network, cloud APIs, or telemetry do so transparently and under explicit user or config
+    control.
+  triggers:
+  - cli-command
+  - telemetry-upload
+  - remote-api-call
+  - update-check
+  required_evidence:
+  - network-behavior-policy
+  - command-surface-doc
+  - offline-mode-tests
+  severity: medium
+  mode: advisory
+- key: shell-safe-escaping
+  name: Shell-Safe Escaping
+  description: User-supplied values passed to shells, subprocesses, or generated scripts are safely escaped or avoided entirely.
+  triggers:
+  - executes-command
+  - shell-integration
+  - template-evaluation
+  - plugin-execution
+  required_evidence:
+  - shell-boundary-review
+  - escaping-tests
+  - safe-invocation-guidelines
+  severity: high
+  mode: sealed
+- key: config-precedence-discipline
+  name: Config Precedence Discipline
+  description: Defaults, env vars, files, flags, and interactive prompts follow documented precedence so the tool is predictable
+    in automation.
+  triggers:
+  - config-file-read
+  - env-var-read
+  - cli-flag-parse
+  - interactive-prompt
+  required_evidence:
+  - config-precedence-spec
+  - precedence-test-matrix
+  - docs-examples
+  severity: medium
+  mode: advisory

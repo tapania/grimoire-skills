@@ -1,0 +1,132 @@
+key: reliability-resilience
+name: Reliability & Resilience
+category: operations
+description: Service continuity, recoverability, and graceful behavior under partial failure, rollout mistakes, and degraded
+  dependencies.
+when_to_apply_signals:
+- uptime
+- SLA
+- failover
+- backup
+- rollback
+- resilience
+- degraded mode
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- api-service-microservice
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: graceful-degradation
+  name: Graceful Degradation
+  description: When dependencies fail or budgets are exceeded, the system sheds optional behavior before it breaks critical
+    user flows or corrupts state.
+  triggers:
+  - third-party-integration
+  - distributed-system
+  - high-read-traffic
+  - background-job
+  required_evidence:
+  - degradation-plan
+  - dependency-failure-tests
+  - feature-priority-matrix
+  severity: high
+  mode: advisory
+- key: verified-backup-and-restore
+  name: Verified Backup & Restore
+  description: Backups exist for critical state, are restorable on a known cadence, and cover the data needed to recover the
+    promised service.
+  triggers:
+  - persists-data
+  - backup-job
+  - restore-operation
+  required_evidence:
+  - backup-policy
+  - restore-test-results
+  - critical-data-inventory
+  severity: high
+  mode: advisory
+- key: rollback-capability
+  name: Rollback Capability
+  description: Deployments and data migrations have a defined rollback or forward-fix strategy before release rather than
+    after the crater appears.
+  triggers:
+  - deployment-pipeline
+  - schema-change
+  - feature-flag
+  - mobile-release
+  - ota-update
+  required_evidence:
+  - rollback-runbook
+  - migration-safety-review
+  - release-checklist
+  severity: high
+  mode: advisory
+- key: recovery-objectives-declared
+  name: Recovery Objectives Declared
+  description: Critical capabilities declare recovery time and data loss tolerances so backup, replication, and incident decisions
+    are anchored in explicit targets.
+  triggers:
+  - critical-workflow
+  - disaster-recovery-plan
+  - regulated-domain
+  required_evidence:
+  - rto-rpo-register
+  - service-criticality-map
+  - dependency-recovery-plan
+  severity: medium
+  mode: advisory
+- key: failure-exercise-discipline
+  name: Failure Exercise Discipline
+  description: High-value systems rehearse at least the ugly failure modes they claim to withstand—restore, failover, key
+    dependency loss, and expired credentials.
+  triggers:
+  - disaster-recovery-plan
+  - regional-failover
+  - critical-dependency
+  - incident-alert
+  required_evidence:
+  - exercise-plan
+  - exercise-results
+  - corrective-action-log
+  severity: medium
+  mode: advisory
+- key: incomplete-operation-recovery
+  name: Incomplete Operation Recovery
+  description: Interrupted writes, partial syncs, and retried operations recover cleanly without duplicate side effects or
+    corrupted user-visible state.
+  triggers:
+  - background-job
+  - queue-processing
+  - sync-engine
+  - financial-state-change
+  - mobile-os-lifecycle
+  required_evidence:
+  - operation-state-machine-spec
+  - retry-idempotency-tests
+  - recovery-simulation-results
+  severity: high
+  mode: advisory

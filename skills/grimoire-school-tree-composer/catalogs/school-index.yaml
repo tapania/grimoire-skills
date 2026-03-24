@@ -1,0 +1,488 @@
+- key: multi-tenant-governance
+  name: Multi-Tenant Governance
+  category: domain-specific
+  signals:
+  - multi-tenant
+  - organization
+  - workspace
+  - B2B
+  - SaaS
+  - shared infrastructure
+  - tenant
+  - seat-based pricing
+  ward_count: 5
+- key: identity-access-security
+  name: Identity & Access Security
+  category: core
+  signals:
+  - login
+  - SSO
+  - RBAC
+  - admin
+  - API key
+  - service account
+  - session
+  - permission
+  ward_count: 6
+- key: application-security
+  name: Application Security
+  category: core
+  signals:
+  - public-facing
+  - accepts-user-input
+  - file upload
+  - webhook
+  - HTML
+  - script
+  - parser
+  ward_count: 6
+- key: privacy-data-protection
+  name: Privacy & Data Protection
+  category: core
+  signals:
+  - PII
+  - personal data
+  - user profile
+  - tracking
+  - analytics
+  - consent
+  - data deletion
+  ward_count: 6
+- key: data-sovereignty-cross-border
+  name: Data Sovereignty & Cross-Border Transfer
+  category: core
+  signals:
+  - data residency
+  - EU
+  - sovereignty
+  - cross-border
+  - region
+  - government
+  - subprocessor
+  ward_count: 5
+- key: compliance-auditability
+  name: Compliance & Auditability
+  category: core
+  signals:
+  - audit
+  - SOC 2
+  - ISO
+  - PCI
+  - HIPAA
+  - FedRAMP
+  - evidence
+  - policy
+  ward_count: 6
+- key: accessibility-inclusive-design
+  name: Accessibility & Inclusive Design
+  category: core
+  signals:
+  - accessibility
+  - screen reader
+  - keyboard
+  - contrast
+  - captions
+  - public sector
+  - Section 508
+  - WCAG
+  ward_count: 6
+- key: internationalization-localization
+  name: Internationalization & Localization
+  category: core
+  signals:
+  - multilingual
+  - localization
+  - translation
+  - i18n
+  - RTL
+  - global
+  - locale
+  - currency
+  ward_count: 6
+- key: reliability-resilience
+  name: Reliability & Resilience
+  category: operations
+  signals:
+  - uptime
+  - SLA
+  - failover
+  - backup
+  - rollback
+  - resilience
+  - degraded mode
+  ward_count: 6
+- key: observability-incident-response
+  name: Observability & Incident Response
+  category: operations
+  signals:
+  - logging
+  - metrics
+  - tracing
+  - on-call
+  - incident
+  - runbook
+  - SLO
+  ward_count: 6
+- key: supply-chain-dependency-governance
+  name: Supply Chain & Dependency Governance
+  category: operations
+  signals:
+  - dependency
+  - SDK
+  - open source
+  - package
+  - SBOM
+  - vendor
+  - build provenance
+  ward_count: 6
+- key: interoperability-portability
+  name: Interoperability & Portability
+  category: core
+  signals:
+  - API
+  - export
+  - import
+  - integration
+  - versioning
+  - migration
+  - open standard
+  ward_count: 6
+- key: data-governance-quality-lineage
+  name: Data Governance, Quality & Lineage
+  category: core
+  signals:
+  - ETL
+  - analytics
+  - warehouse
+  - lineage
+  - schema
+  - dashboard
+  - training data
+  ward_count: 6
+- key: technical-constraints-architecture
+  name: Technical Constraints & Architecture
+  category: platform
+  signals:
+  - single binary
+  - offline-first
+  - embedded
+  - serverless
+  - resource budget
+  - no external db
+  - authoritative server
+  ward_count: 6
+- key: ai-safety-model-governance
+  name: AI Safety & Model Governance
+  category: ai
+  signals:
+  - AI
+  - LLM
+  - model
+  - RAG
+  - prompt
+  - agent
+  - inference
+  - training
+  ward_count: 6
+- key: human-oversight-decision-accountability
+  name: Human Oversight & Decision Accountability
+  category: ai
+  signals:
+  - automated decision
+  - recommendation
+  - ranking
+  - fraud score
+  - eligibility
+  - clinical decision support
+  - AI assistant
+  ward_count: 6
+- key: ai-content-provenance-and-ip
+  name: AI Content Provenance & IP
+  category: ai
+  signals:
+  - generated content
+  - synthetic media
+  - training data
+  - copyright
+  - model provider
+  - watermark
+  ward_count: 6
+- key: trust-safety-abuse
+  name: Trust, Safety & Abuse Prevention
+  category: product
+  signals:
+  - moderation
+  - abuse
+  - report
+  - spam
+  - block user
+  - UGC
+  - marketplace
+  - social
+  - community
+  ward_count: 6
+- key: content-integrity-editorial-governance
+  name: Content Integrity & Editorial Governance
+  category: product
+  signals:
+  - content
+  - publish
+  - editorial
+  - version history
+  - author
+  - knowledge base
+  - docs
+  ward_count: 6
+- key: monetization-consumer-protection
+  name: Monetization & Consumer Protection
+  category: product
+  signals:
+  - subscription
+  - billing
+  - ads
+  - IAP
+  - loot box
+  - fees
+  - refund
+  - trial
+  ward_count: 6
+- key: commerce-marketplace-integrity
+  name: Commerce & Marketplace Integrity
+  category: domain-specific
+  signals:
+  - checkout
+  - inventory
+  - marketplace
+  - seller
+  - cart
+  - order
+  - SKU
+  - pricing
+  ward_count: 6
+- key: collaboration-integrity
+  name: Collaboration Integrity
+  category: domain-specific
+  signals:
+  - real-time
+  - collaboration
+  - presence
+  - shared editing
+  - CRDT
+  - OT
+  - comments
+  - coauthoring
+  ward_count: 6
+- key: mobile-lifecycle-device-experience
+  name: Mobile Lifecycle & Device Experience
+  category: platform
+  signals:
+  - mobile
+  - iOS
+  - Android
+  - push notification
+  - offline sync
+  - deep link
+  - background task
+  ward_count: 6
+- key: extension-permissions-and-browser-boundaries
+  name: Extension Permissions & Browser Boundaries
+  category: platform
+  signals:
+  - browser extension
+  - manifest
+  - content script
+  - host permission
+  - Chrome
+  - Firefox
+  - Safari
+  ward_count: 6
+- key: game-fair-play-and-live-ops
+  name: Game Fair Play & Live Ops
+  category: domain-specific
+  signals:
+  - game
+  - matchmaking
+  - leaderboard
+  - cheat
+  - IAP
+  - live ops
+  - season
+  - anti-tamper
+  ward_count: 6
+- key: media-rights-and-distribution
+  name: Media Rights & Distribution
+  category: domain-specific
+  signals:
+  - streaming
+  - video
+  - audio
+  - DRM
+  - captions
+  - live stream
+  - podcast
+  - CDN
+  ward_count: 6
+- key: financial-controls-and-payments
+  name: Financial Controls & Payments
+  category: regulated
+  signals:
+  - payment
+  - ledger
+  - transaction
+  - wallet
+  - bank
+  - trading
+  - reconciliation
+  - payout
+  ward_count: 6
+- key: healthcare-clinical-safety-and-phi
+  name: Healthcare, Clinical Safety & PHI
+  category: regulated
+  signals:
+  - patient
+  - EHR
+  - clinical
+  - HIPAA
+  - PHI
+  - telemedicine
+  - medication
+  - provider
+  ward_count: 6
+- key: learner-protection-and-academic-integrity
+  name: Learner Protection & Academic Integrity
+  category: regulated
+  signals:
+  - student
+  - course
+  - grade
+  - assessment
+  - FERPA
+  - COPPA
+  - LMS
+  - quiz
+  ward_count: 6
+- key: public-sector-accountability-and-procurement
+  name: Public Sector Accountability & Procurement
+  category: regulated
+  signals:
+  - government
+  - public sector
+  - FedRAMP
+  - Section 508
+  - procurement
+  - civic
+  - citizen
+  - agency
+  ward_count: 6
+- key: device-edge-and-embedded-safety
+  name: Device, Edge & Embedded Safety
+  category: platform
+  signals:
+  - device
+  - firmware
+  - edge
+  - RTOS
+  - watchdog
+  - OTA
+  - telemetry
+  - embedded
+  ward_count: 6
+- key: records-retention-legal-hold
+  name: Records Retention & Legal Hold
+  category: operations
+  signals:
+  - legal hold
+  - retention
+  - archive
+  - e-discovery
+  - public records
+  - audit
+  ward_count: 6
+- key: developer-experience-and-sdk-governance
+  name: Developer Experience & SDK Governance
+  category: platform
+  signals:
+  - SDK
+  - library
+  - package
+  - semver
+  - developer tool
+  - plugin
+  - client library
+  ward_count: 6
+- key: service-interface-and-runtime-governance
+  name: Service Interface & Runtime Governance
+  category: platform
+  signals:
+  - API service
+  - microservice
+  - HTTP
+  - gRPC
+  - webhook
+  - retry
+  - timeout
+  - idempotency
+  ward_count: 6
+- key: command-line-and-automation-discipline
+  name: Command Line & Automation Discipline
+  category: platform
+  signals:
+  - CLI
+  - command line
+  - stdout
+  - stderr
+  - exit code
+  - shell
+  - automation
+  - script
+  ward_count: 6
+- key: desktop-host-integration-safety
+  name: Desktop Host Integration Safety
+  category: platform
+  signals:
+  - desktop
+  - Electron
+  - Tauri
+  - macOS
+  - Windows
+  - Linux
+  - installer
+  - notarization
+  ward_count: 6
+- key: pwa-offline-and-cache-governance
+  name: PWA Offline & Cache Governance
+  category: platform
+  signals:
+  - PWA
+  - service worker
+  - offline
+  - installable
+  - cache
+  - manifest
+  - push
+  ward_count: 6
+- key: pipeline-processing-integrity
+  name: Pipeline Processing Integrity
+  category: domain-specific
+  signals:
+  - ETL
+  - stream
+  - batch
+  - checkpoint
+  - backpressure
+  - dead letter
+  - Kafka
+  - pipeline
+  ward_count: 6
+- key: ranking-recommendation-integrity
+  name: Ranking & Recommendation Integrity
+  category: product
+  signals:
+  - ranking
+  - recommendation
+  - feed
+  - search
+  - autocomplete
+  - featured placement
+  - sort by relevance
+  ward_count: 6

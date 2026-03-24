@@ -1,0 +1,46 @@
+archetype_key: edtech-lms
+archetype_name: EdTech / LMS
+tier: regulated-domains
+description: Learning platform with courses, rosters, assessments, and grades; governed by FERPA/COPPA and accessibility needs.
+detection_signals:
+- LMS
+- course
+- assignment
+- quiz
+- assessment
+- gradebook
+- roster
+- students
+- teachers
+- FERPA
+- COPPA
+- progress tracking
+- SCORM
+- LTI
+- proctoring
+- academic integrity
+- classroom
+- modules
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- learner-protection-and-academic-integrity
+- accessibility-inclusive-design
+- internationalization-localization
+- content-integrity-editorial-governance
+- reliability-resilience
+- observability-incident-response
+- records-retention-legal-hold
+optional_school_keys:
+- trust-safety-abuse
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ranking-recommendation-integrity
+- data-sovereignty-cross-border
+recommended_overlay_packs:
+- kid-facing-edtech
+- ai-native-product
+- regulated-ai-high-impact
+recommended_mode_escalations: []
+notes: Education systems should assume privacy, accommodations, and grading integrity are structural—not optional garnish.

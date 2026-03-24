@@ -1,0 +1,109 @@
+key: game-fair-play-and-live-ops
+name: Game Fair Play & Live Ops
+category: domain-specific
+description: Competitive integrity, anti-cheat, economy safety, and rollout control for live games and multiplayer systems.
+when_to_apply_signals:
+- game
+- matchmaking
+- leaderboard
+- cheat
+- IAP
+- live ops
+- season
+- anti-tamper
+common_archetypes:
+- browser-game
+- mobile-game
+- multiplayer-game-server
+regulatory_refs:
+- App Store Review Guidelines
+wards:
+- key: authoritative-competitive-state
+  name: Authoritative Competitive State
+  description: Competitive outcomes, inventory, and rewards are decided by trusted authority rather than blindly trusting
+    the client in hostile environments.
+  triggers:
+  - multiplayer-session
+  - leaderboard-write
+  - inventory-grant
+  - match-result
+  required_evidence:
+  - authority-boundary-design
+  - client-trust-audit
+  - cheat-simulation-tests
+  severity: high
+  mode: sealed
+- key: anti-tamper-and-cheat-signals
+  name: Anti-Tamper & Cheat Signals
+  description: The game collects and reviews enough integrity signals to detect obvious client tampering, impossible actions,
+    or economy abuse.
+  triggers:
+  - client-input
+  - match-result
+  - economy-write
+  - anti-cheat-module
+  required_evidence:
+  - signal-inventory
+  - cheat-detection-rules
+  - false-positive-review-process
+  severity: medium
+  mode: advisory
+- key: match-fairness-and-smurf-resistance
+  name: Match Fairness & Smurf Resistance
+  description: Matchmaking and ranking systems monitor for exploits that let skilled or abusive players prey on new users
+    or manipulate placement.
+  triggers:
+  - matchmaking
+  - ranked-mode
+  - party-match
+  - new-player-queue
+  required_evidence:
+  - matchmaking-policy
+  - fairness-metrics
+  - abuse-pattern-review
+  severity: medium
+  mode: advisory
+- key: iap-receipt-validation
+  name: IAP Receipt Validation
+  description: Paid entitlements and consumables are granted only after platform receipts or server-side purchase claims are
+    validated.
+  triggers:
+  - in-app-purchase
+  - consumable-grant
+  - restore-purchase
+  - subscription-entitlement
+  required_evidence:
+  - receipt-validation-design
+  - store-integration-tests
+  - grant-reconciliation-report
+  severity: high
+  mode: advisory
+- key: live-ops-rollout-guardrails
+  name: Live Ops Rollout Guardrails
+  description: Economy, event, and balance changes have staged rollout and rollback paths so a bad config does not nuke the
+    season at breakfast.
+  triggers:
+  - remote-config
+  - economy-tuning
+  - season-event
+  - feature-flag
+  required_evidence:
+  - config-governance-policy
+  - rollout-plan
+  - rollback-checklist
+  severity: medium
+  mode: advisory
+- key: player-reporting-and-appeals
+  name: Player Reporting & Appeals
+  description: Competitive enforcement actions can be reported, reviewed, and appealed with evidence proportional to impact.
+  triggers:
+  - player-report
+  - account-ban
+  - chat-moderation
+  - ranked-penalty
+  required_evidence:
+  - appeal-flow
+  - moderation-evidence-schema
+  - penalty-review-guidelines
+  severity: medium
+  mode: advisory

@@ -1,0 +1,42 @@
+archetype_key: browser-game
+archetype_name: Browser Game
+tier: games
+description: WebGL/Canvas browser game with asset loading, frame budgets, leaderboards, and save state.
+detection_signals:
+- browser game
+- WebGL
+- Canvas
+- HTML5 game
+- game loop
+- frame rate
+- sprites
+- shader
+- leaderboard
+- high score
+- save game
+- itch.io
+- asset bundle
+- input handling
+- casual game
+- web audio
+default_school_keys:
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- game-fair-play-and-live-ops
+- monetization-consumer-protection
+- reliability-resilience
+- observability-incident-response
+- ranking-recommendation-integrity
+optional_school_keys:
+- trust-safety-abuse
+- financial-controls-and-payments
+- mobile-lifecycle-device-experience
+- supply-chain-dependency-governance
+recommended_overlay_packs:
+- global-consumer-platform
+recommended_mode_escalations:
+- game-fair-play-and-live-ops.authoritative-competitive-state
+notes: Even a casual browser game attracts cheating, rage, weird concurrency, and monetization edge cases the moment it becomes
+  fun.

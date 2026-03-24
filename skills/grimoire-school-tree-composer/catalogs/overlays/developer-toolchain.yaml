@@ -1,0 +1,23 @@
+key: developer-toolchain
+name: Developer Toolchain
+description: For CLIs, SDKs, APIs, plugins, and platform tools used in CI or automation.
+apply_when_signals:
+- CLI
+- SDK
+- API
+- plugin
+- CI
+- developer tool
+- automation
+recommended_school_keys:
+- developer-experience-and-sdk-governance
+- service-interface-and-runtime-governance
+- command-line-and-automation-discipline
+- technical-constraints-architecture
+- supply-chain-dependency-governance
+- application-security
+recommended_mode_escalations:
+- school_key: command-line-and-automation-discipline
+  ward_key: shell-safe-escaping
+  mode: sealed
+notes: The 'do not break every build script on earth' pack.

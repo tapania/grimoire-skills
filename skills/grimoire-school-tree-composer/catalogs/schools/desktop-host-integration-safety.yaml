@@ -1,0 +1,105 @@
+key: desktop-host-integration-safety
+name: Desktop Host Integration Safety
+category: platform
+description: Code signing, updates, installer behavior, filesystem boundaries, and OS integration for desktop software.
+when_to_apply_signals:
+- desktop
+- Electron
+- Tauri
+- macOS
+- Windows
+- Linux
+- installer
+- notarization
+common_archetypes:
+- desktop-application
+- cross-platform-app
+regulatory_refs: []
+wards:
+- key: code-signing-and-notarization
+  name: Code Signing & Notarization
+  description: Installers, binaries, and auto-updates are signed and notarized where the platform expects it, so the OS is
+    not forced to treat you like a suspicious raccoon.
+  triggers:
+  - desktop-installer
+  - auto-update
+  - release-build
+  required_evidence:
+  - signing-policy
+  - notarization-results
+  - release-checklist
+  severity: high
+  mode: advisory
+- key: auto-update-signature-validation
+  name: Auto-Update Signature Validation
+  description: Desktop update mechanisms verify origin and integrity before applying updates; update channels are explicitly
+    separated by environment.
+  triggers:
+  - auto-update
+  - release-channel
+  - desktop-installer
+  required_evidence:
+  - update-verification-design
+  - channel-separation-doc
+  - tamper-test-results
+  severity: high
+  mode: sealed
+- key: least-privilege-filesystem-access
+  name: Least-Privilege Filesystem Access
+  description: Desktop apps limit file system, process, and OS integration privileges to what features require, with user-visible
+    consent where appropriate.
+  triggers:
+  - file-system-access
+  - process-spawn
+  - document-association
+  - os-integration
+  required_evidence:
+  - permission-scope-review
+  - file-access-policy
+  - consent-flow-tests
+  severity: medium
+  mode: advisory
+- key: installer-uninstaller-cleanliness
+  name: Installer & Uninstaller Cleanliness
+  description: Installation, upgrade, and removal leave the system in a predictable state and declare what data or helpers
+    intentionally remain.
+  triggers:
+  - desktop-installer
+  - app-uninstall
+  - app-upgrade
+  required_evidence:
+  - install-uninstall-checklist
+  - upgrade-test-matrix
+  - residual-data-policy
+  severity: medium
+  mode: advisory
+- key: document-association-safety
+  name: Document Association Safety
+  description: Opening documents or protocols through the app validates origin, file type, and permission state before privileged
+    actions occur.
+  triggers:
+  - document-open
+  - custom-protocol-handler
+  - deep-link
+  - drag-drop-file
+  required_evidence:
+  - association-threat-model
+  - file-type-validation-tests
+  - protocol-handler-spec
+  severity: medium
+  mode: advisory
+- key: crash-restart-state-preservation
+  name: Crash/Restart State Preservation
+  description: Crashes or forced restarts do not lose unsaved critical work without warning and preserve enough crash context
+    for recovery.
+  triggers:
+  - desktop-screen
+  - document-edit
+  - auto-save
+  - client-crash-report
+  required_evidence:
+  - autosave-policy
+  - crash-recovery-tests
+  - diagnostic-capture-spec
+  severity: medium
+  mode: advisory

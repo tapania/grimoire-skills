@@ -1,0 +1,128 @@
+key: interoperability-portability
+name: Interoperability & Portability
+category: core
+description: Versioned contracts, migration paths, and export/import capabilities that keep the product from becoming a delightful
+  little data prison.
+when_to_apply_signals:
+- API
+- export
+- import
+- integration
+- versioning
+- migration
+- open standard
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: versioned-interface-contracts
+  name: Versioned Interface Contracts
+  description: APIs, events, file formats, and extension points have named contract versions with compatibility expectations
+    that survive team turnover.
+  triggers:
+  - api-endpoint
+  - event-stream
+  - file-format
+  - plugin-api
+  required_evidence:
+  - api-contract-spec
+  - versioning-policy
+  - compatibility-test-suite
+  severity: high
+  mode: advisory
+- key: backward-compatible-change-policy
+  name: Backward-Compatible Change Policy
+  description: Breaking changes are deliberate, announced, and accompanied by migration guidance rather than slipped into
+    a Tuesday deploy.
+  triggers:
+  - api-endpoint
+  - sdk-surface
+  - config-format
+  - document-schema
+  required_evidence:
+  - change-policy
+  - deprecation-notices
+  - migration-guides
+  severity: medium
+  mode: advisory
+- key: exportable-user-and-customer-data
+  name: Exportable User & Customer Data
+  description: The system can export primary business data in a documented format without requiring manual database archaeology.
+  triggers:
+  - stores-customer-data
+  - data-export
+  - subscription-cancellation
+  - regulatory-request
+  required_evidence:
+  - export-format-spec
+  - export-completeness-tests
+  - support-runbook
+  severity: medium
+  mode: advisory
+- key: import-and-migration-path
+  name: Import & Migration Path
+  description: Where competitive replacement or onboarding matters, the system declares how data enters cleanly rather than
+    treating import as a side quest forever.
+  triggers:
+  - data-import
+  - migration-tooling
+  - customer-onboarding
+  required_evidence:
+  - import-schema-spec
+  - mapping-guidelines
+  - migration-test-results
+  severity: medium
+  mode: advisory
+- key: open-format-preference
+  name: Open Format Preference
+  description: Public or long-lived artifacts prefer documented, non-proprietary formats unless a proprietary choice is explicitly
+    justified.
+  triggers:
+  - document-export
+  - public-record
+  - archive-storage
+  - developer-api
+  required_evidence:
+  - format-selection-rationale
+  - export-format-matrix
+  - reader-compatibility-tests
+  severity: low
+  mode: advisory
+- key: deprecation-notice-discipline
+  name: Deprecation Notice Discipline
+  description: Deprecated contracts, flags, and formats have communicated dates, replacements, and telemetry to verify migration
+    progress.
+  triggers:
+  - api-deprecation
+  - feature-flag-retirement
+  - config-migration
+  required_evidence:
+  - deprecation-register
+  - customer-communication-plan
+  - migration-adoption-report
+  severity: low
+  mode: advisory

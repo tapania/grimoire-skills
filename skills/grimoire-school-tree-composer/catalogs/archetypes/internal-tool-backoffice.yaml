@@ -1,0 +1,46 @@
+archetype_key: internal-tool-backoffice
+archetype_name: Internal Tool / Back-Office
+tier: web-applications
+description: Staff-only dashboard/ops console that touches sensitive production data and supports rapid iteration.
+detection_signals:
+- internal tool
+- back-office
+- admin dashboard
+- ops console
+- support console
+- staff-only
+- impersonation
+- manual override
+- runbook
+- customer support
+- admin actions
+- data viewer
+- operations
+- on-call
+- escalation
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- compliance-auditability
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- accessibility-inclusive-design
+- interoperability-portability
+- service-interface-and-runtime-governance
+optional_school_keys:
+- internationalization-localization
+- data-sovereignty-cross-border
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- financial-controls-and-payments
+- public-sector-accountability-and-procurement
+recommended_overlay_packs:
+- global-enterprise-platform
+- regulated-ai-high-impact
+recommended_mode_escalations:
+- identity-access-security.protected-surface-authentication
+- compliance-auditability.immutable-audit-trail-for-sensitive-actions
+notes: Internal tools are where broad data access and admin power go to become dragons; defaults should treat operator surfaces
+  as high-risk rather than 'trusted by vibes.'

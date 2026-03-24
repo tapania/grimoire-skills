@@ -1,0 +1,53 @@
+archetype_key: enterprise-saas
+archetype_name: Enterprise SaaS
+tier: web-applications
+description: Multi-tenant B2B platform with org/workspace boundaries, RBAC, SSO, audit logs, and uptime expectations.
+detection_signals:
+- multi-tenant
+- SaaS
+- B2B
+- enterprise
+- organization
+- workspace
+- tenant
+- seat-based pricing
+- subscription
+- RBAC
+- role-based access
+- SSO
+- single sign-on
+- SAML
+- SCIM
+- audit log
+default_school_keys:
+- multi-tenant-governance
+- identity-access-security
+- application-security
+- privacy-data-protection
+- data-sovereignty-cross-border
+- compliance-auditability
+- interoperability-portability
+- records-retention-legal-hold
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- accessibility-inclusive-design
+- internationalization-localization
+- service-interface-and-runtime-governance
+optional_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ai-content-provenance-and-ip
+- ranking-recommendation-integrity
+- public-sector-accountability-and-procurement
+- developer-experience-and-sdk-governance
+recommended_overlay_packs:
+- global-enterprise-platform
+- ai-native-product
+- public-sector-multilingual
+recommended_mode_escalations:
+- multi-tenant-governance.tenant-isolation
+- identity-access-security.protected-surface-authentication
+- data-sovereignty-cross-border.region-binding-for-regulated-data
+notes: Enterprise SaaS defaults should assume customer security reviews, exports, tenancy boundaries, and long-lived contractual
+  evidence.

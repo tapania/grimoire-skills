@@ -1,0 +1,111 @@
+key: pipeline-processing-integrity
+name: Pipeline Processing Integrity
+category: domain-specific
+description: Exactly-once-ish reality management, backpressure, checkpointing, and quarantine for ETL and stream processing
+  systems.
+when_to_apply_signals:
+- ETL
+- stream
+- batch
+- checkpoint
+- backpressure
+- dead letter
+- Kafka
+- pipeline
+common_archetypes:
+- data-pipeline-etl
+- analytics-dashboard
+- ai-ml-application
+- iot-platform
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: delivery-semantics-declared
+  name: Delivery Semantics Declared
+  description: Each stage declares whether it is at-most-once, at-least-once, or exactly-once-ish, so duplicates and gaps
+    are design inputs instead of plot twists.
+  triggers:
+  - data-pipeline-stage
+  - stream-processing
+  - queue-processing
+  - sink-write
+  required_evidence:
+  - delivery-semantics-doc
+  - stage-contracts
+  - duplicate-gap-test-results
+  severity: high
+  mode: advisory
+- key: checkpoint-and-replay-safety
+  name: Checkpoint & Replay Safety
+  description: Checkpointing, offsets, and replay behavior are explicit enough that recovery does not create silent duplicates
+    or unrecoverable holes.
+  triggers:
+  - stream-processing
+  - checkpoint
+  - backfill-job
+  - consumer-restart
+  required_evidence:
+  - checkpoint-design
+  - replay-runbook
+  - recovery-simulation-results
+  severity: high
+  mode: advisory
+- key: backpressure-management
+  name: Backpressure Management
+  description: Upstream and downstream stages define how they react when a stage slows or saturates, rather than building
+    a pressure cooker with charts.
+  triggers:
+  - stream-processing
+  - queue-processing
+  - telemetry-ingest
+  - bulk-import
+  required_evidence:
+  - backpressure-strategy
+  - load-test-results
+  - resource-threshold-alerts
+  severity: medium
+  mode: advisory
+- key: schema-poison-resistance
+  name: Schema Poison Resistance
+  description: Malformed or surprise-shaped records are quarantined or transformed safely rather than crashing the pipeline
+    or contaminating downstream state.
+  triggers:
+  - message-ingest
+  - bulk-import
+  - schema-change
+  - stream-processing
+  required_evidence:
+  - poison-record-policy
+  - quarantine-flow
+  - malformed-input-tests
+  severity: high
+  mode: advisory
+- key: reprocessing-with-lineage-preserved
+  name: Reprocessing with Lineage Preserved
+  description: Backfills and reprocessing runs preserve lineage and distinguish corrected outputs from originals instead of
+    overwriting history like a time wizard.
+  triggers:
+  - backfill-job
+  - data-correction
+  - materialized-view
+  - report-regeneration
+  required_evidence:
+  - reprocessing-runbook
+  - lineage-markers
+  - historical-correction-policy
+  severity: medium
+  mode: advisory
+- key: sink-idempotency-or-deduplication
+  name: Sink Idempotency or Deduplication
+  description: Where pipeline stages may replay, downstream sinks deduplicate or behave idempotently according to their contract.
+  triggers:
+  - sink-write
+  - warehouse-load
+  - notification-send
+  - ledger-write
+  required_evidence:
+  - sink-dedup-design
+  - idempotency-tests
+  - duplicate-detection-metrics
+  severity: high
+  mode: advisory

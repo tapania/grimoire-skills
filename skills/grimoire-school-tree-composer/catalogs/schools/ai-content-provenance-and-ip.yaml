@@ -1,0 +1,110 @@
+key: ai-content-provenance-and-ip
+name: AI Content Provenance & IP
+category: ai
+description: Rights, provenance, labeling, and evidence handling for AI-generated or AI-transformed content and datasets.
+when_to_apply_signals:
+- generated content
+- synthetic media
+- training data
+- copyright
+- model provider
+- watermark
+common_archetypes:
+- ai-ml-application
+- content-publishing-platform
+- consumer-web-app
+- media-streaming-platform
+- enterprise-saas
+- edtech-lms
+regulatory_refs:
+- Regulation (EU) 2024/1689
+wards:
+- key: training-data-rights-register
+  name: Training Data Rights Register
+  description: Training and fine-tuning datasets record source, license or permission status, and known restrictions rather
+    than being assembled from mystery buckets.
+  triggers:
+  - model-training
+  - dataset-ingest
+  - fine-tuning
+  required_evidence:
+  - dataset-register
+  - license-or-permission-records
+  - data-source-audit
+  severity: high
+  mode: advisory
+- key: generated-content-labeling
+  name: Generated Content Labeling
+  description: AI-generated or materially AI-transformed content is labeled where users or downstream systems could otherwise
+    mistake it for unassisted human work.
+  triggers:
+  - content-generation
+  - synthetic-media
+  - ai-writing-assist
+  - generated-image
+  required_evidence:
+  - labeling-policy
+  - ui-labeling-examples
+  - content-surface-inventory
+  severity: medium
+  mode: advisory
+- key: provenance-trace-for-generated-assets
+  name: Provenance Trace for Generated Assets
+  description: High-value generated assets preserve enough provenance to link them to prompts, model versions, approvals,
+    and transformations.
+  triggers:
+  - generated-image
+  - generated-document
+  - synthetic-audio
+  - marketing-asset-generation
+  required_evidence:
+  - asset-provenance-schema
+  - sample-asset-traces
+  - retention-policy
+  severity: medium
+  mode: advisory
+- key: copyright-and-restricted-content-guardrails
+  name: Copyright & Restricted Content Guardrails
+  description: Generation flows have policies for copyrighted, confidential, or restricted material and routes for complaint,
+    suppression, or retraining decisions.
+  triggers:
+  - content-generation
+  - retrieval-pipeline
+  - dataset-ingest
+  - user-prompt
+  required_evidence:
+  - ip-guardrail-policy
+  - restricted-content-tests
+  - complaint-handling-runbook
+  severity: high
+  mode: advisory
+- key: prompt-and-output-retention-policy
+  name: Prompt & Output Retention Policy
+  description: Prompts, outputs, and feedback are retained only for declared purposes and with rules for redaction, deletion,
+    and provider sharing.
+  triggers:
+  - user-prompt
+  - model-output
+  - feedback-loop
+  - provider-api-call
+  required_evidence:
+  - retention-policy
+  - provider-data-sharing-matrix
+  - redaction-rules
+  severity: medium
+  mode: advisory
+- key: third-party-model-contract-review
+  name: Third-Party Model Contract Review
+  description: External model providers are reviewed for training reuse, retention, residency, indemnity, and acceptable-use
+    constraints before sensitive deployment.
+  triggers:
+  - provider-api-call
+  - hosted-model
+  - embedding-provider
+  - safety-provider
+  required_evidence:
+  - provider-contract-checklist
+  - model-provider-risk-review
+  - data-processing-notes
+  severity: medium
+  mode: advisory

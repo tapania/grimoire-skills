@@ -1,0 +1,135 @@
+key: accessibility-inclusive-design
+name: Accessibility & Inclusive Design
+category: core
+description: Usable, perceivable, operable, and understandable experiences across product surfaces and exported artifacts.
+when_to_apply_signals:
+- accessibility
+- screen reader
+- keyboard
+- contrast
+- captions
+- public sector
+- Section 508
+- WCAG
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- media-streaming-platform
+regulatory_refs:
+- WCAG 2.2
+- Section 508
+- Directive (EU) 2019/882
+wards:
+- key: wcag-baseline
+  name: WCAG Baseline Conformance
+  description: Interactive user surfaces are designed and tested against a declared WCAG level and scope rather than relying
+    on ad hoc accessibility fixes.
+  triggers:
+  - user-interface
+  - public-facing
+  - admin-surface
+  - mobile-screen
+  - desktop-screen
+  required_evidence:
+  - accessibility-target-doc
+  - manual-a11y-test-results
+  - automated-scan-results
+  severity: high
+  mode: advisory
+- key: keyboard-operability
+  name: Keyboard Operability
+  description: Core flows are usable without a pointer, including navigation, forms, dialogs, menus, editors, and destructive
+    confirmations.
+  triggers:
+  - user-interface
+  - form-submit
+  - dialog
+  - rich-editor
+  required_evidence:
+  - keyboard-flow-checklist
+  - focus-order-tests
+  - manual-navigation-results
+  severity: high
+  mode: advisory
+- key: focus-errors-and-status-messages
+  name: Focus, Errors & Status Messages
+  description: Focus moves predictably, errors are programmatically associated with inputs, and status changes are announced
+    without trapping users.
+  triggers:
+  - form-submit
+  - wizard-flow
+  - modal-dialog
+  - async-update
+  required_evidence:
+  - form-a11y-audit
+  - screen-reader-test-script
+  - error-state-samples
+  severity: medium
+  mode: advisory
+- key: text-alternatives-and-semantic-roles
+  name: Text Alternatives & Semantic Roles
+  description: Images, icons, charts, controls, and custom widgets expose appropriate text alternatives and programmatic semantics.
+  triggers:
+  - image-content
+  - icon-button
+  - custom-component
+  - data-visualization
+  required_evidence:
+  - name-role-value-audit
+  - alt-text-guidelines
+  - component-accessibility-spec
+  severity: medium
+  mode: advisory
+- key: captions-transcripts-and-audio-equivalents
+  name: Captions, Transcripts & Audio Equivalents
+  description: Audio and video content used in product flows or public content has appropriate captions, transcripts, or equivalent
+    alternatives.
+  triggers:
+  - video-content
+  - audio-content
+  - live-stream
+  - tutorial-content
+  required_evidence:
+  - captioning-policy
+  - transcript-samples
+  - media-accessibility-checklist
+  severity: medium
+  mode: advisory
+- key: accessible-exported-artifacts
+  name: Accessible Exported Artifacts
+  description: PDFs, emails, invoices, certificates, reports, and downloaded documents preserve reading order, semantics,
+    and accessible metadata.
+  triggers:
+  - document-export
+  - transactional-email
+  - report-generation
+  - certificate-issuance
+  required_evidence:
+  - export-a11y-checklist
+  - sample-accessible-exports
+  - document-template-audit
+  severity: medium
+  mode: advisory

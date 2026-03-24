@@ -1,0 +1,28 @@
+key: regulated-ai-high-impact
+name: Regulated AI / High-Impact Automation
+description: For AI features that influence health, finance, employment, education, public benefits, safety, or rights.
+apply_when_signals:
+- high-risk AI
+- eligibility
+- clinical decision support
+- fraud decision
+- public service decision
+- grading
+- risk score
+recommended_school_keys:
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- privacy-data-protection
+- compliance-auditability
+- records-retention-legal-hold
+- data-governance-quality-lineage
+- accessibility-inclusive-design
+- internationalization-localization
+recommended_mode_escalations:
+- school_key: ai-safety-model-governance
+  ward_key: prompt-injection-and-tool-boundary
+  mode: sealed
+- school_key: compliance-auditability
+  ward_key: immutable-audit-trail-for-sensitive-actions
+  mode: sealed
+notes: Layer on top of healthcare, fintech, govtech, and education systems with consequential AI.

@@ -1,0 +1,42 @@
+archetype_key: progressive-web-app
+archetype_name: Progressive Web App
+tier: mobile-and-cross-platform
+description: Installable web app using service workers for offline support, caching strategies, and optional push notifications.
+detection_signals:
+- PWA
+- progressive web app
+- service worker
+- offline-first
+- cache strategy
+- workbox
+- web app manifest
+- add to home screen
+- installable
+- background sync
+- push notifications
+- lighthouse
+- responsive
+- app shell
+- cache-first
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- pwa-offline-and-cache-governance
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+- service-interface-and-runtime-governance
+optional_school_keys:
+- mobile-lifecycle-device-experience
+- monetization-consumer-protection
+- ai-safety-model-governance
+- data-sovereignty-cross-border
+- records-retention-legal-hold
+recommended_overlay_packs:
+- offline-first-cross-platform
+- global-consumer-platform
+recommended_mode_escalations: []
+notes: PWAs inherit both browser weirdness and app expectations. The defaults should respect that unholy marriage.

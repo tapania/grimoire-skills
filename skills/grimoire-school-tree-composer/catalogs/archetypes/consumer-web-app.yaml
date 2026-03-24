@@ -1,0 +1,50 @@
+archetype_key: consumer-web-app
+archetype_name: Consumer Web App
+tier: web-applications
+description: B2C web product with user accounts, user-generated content, sharing, growth loops, and abuse pressure.
+detection_signals:
+- consumer
+- B2C
+- social feed
+- followers
+- likes
+- comments
+- user-generated content
+- UGC
+- profiles
+- direct messages
+- sharing
+- viral
+- referrals
+- moderation
+- report abuse
+- block user
+default_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- trust-safety-abuse
+- ranking-recommendation-integrity
+- monetization-consumer-protection
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+optional_school_keys:
+- content-integrity-editorial-governance
+- commerce-marketplace-integrity
+- financial-controls-and-payments
+- records-retention-legal-hold
+- ai-safety-model-governance
+- human-oversight-decision-accountability
+- ai-content-provenance-and-ip
+- data-sovereignty-cross-border
+recommended_overlay_packs:
+- global-consumer-platform
+- ai-native-product
+- marketplace-with-payments
+recommended_mode_escalations:
+- application-security.safe-rendering-of-untrusted-content
+notes: Consumer apps accumulate moderation, privacy, discovery, and monetization risk quickly; the defaults should assume
+  public exposure and adversarial behavior.

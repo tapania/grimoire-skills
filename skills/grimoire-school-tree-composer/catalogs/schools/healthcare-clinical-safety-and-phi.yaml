@@ -1,0 +1,115 @@
+key: healthcare-clinical-safety-and-phi
+name: Healthcare, Clinical Safety & PHI
+category: regulated
+description: Protection of health information, durable auditability, consent, downtime behavior, and safety boundaries around
+  clinical workflows.
+when_to_apply_signals:
+- patient
+- EHR
+- clinical
+- HIPAA
+- PHI
+- telemedicine
+- medication
+- provider
+common_archetypes:
+- healthcare-clinical
+- ai-ml-application
+- mobile-app-with-backend
+- enterprise-saas
+regulatory_refs:
+- HIPAA
+- HITECH
+- 21 CFR Part 11
+wards:
+- key: minimum-necessary-phi
+  name: Minimum Necessary PHI
+  description: Access, display, export, and sharing of protected health information are limited to the minimum necessary for
+    the workflow.
+  triggers:
+  - stores-phi
+  - patient-record
+  - clinical-note
+  - data-export
+  - support-tooling
+  required_evidence:
+  - phi-access-matrix
+  - minimum-necessary-review
+  - export-scope-tests
+  severity: high
+  mode: advisory
+- key: clinical-audit-trail
+  name: Clinical Audit Trail
+  description: Patient record access and change events capture who, when, what, and where, with tamper-evident retention aligned
+    to clinical/legal use.
+  triggers:
+  - patient-record
+  - clinical-order
+  - result-review
+  - record-amendment
+  required_evidence:
+  - clinical-audit-schema
+  - access-log-samples
+  - tamper-evidence-design
+  severity: high
+  mode: sealed
+- key: consent-and-break-glass-controls
+  name: Consent & Break-Glass Controls
+  description: Consent status and emergency override paths are explicit, logged, time-bounded, and reviewed when they bypass
+    normal access limits.
+  triggers:
+  - consent-management
+  - patient-record
+  - break-glass-access
+  - information-share
+  required_evidence:
+  - consent-model
+  - break-glass-runbook
+  - override-review-log
+  severity: high
+  mode: advisory
+- key: downtime-safe-read-only-mode
+  name: Downtime-Safe Read-Only Mode
+  description: When core systems or networks fail, the product provides a clinically safe degraded mode rather than encouraging
+    unsafe shadow work.
+  triggers:
+  - patient-record
+  - clinical-order
+  - telemedicine-session
+  - regional-failover
+  required_evidence:
+  - downtime-procedure
+  - degraded-mode-design
+  - downtime-drill-results
+  severity: high
+  mode: advisory
+- key: clinical-decision-support-human-review
+  name: Clinical Decision Support Human Review
+  description: Recommendations that could influence diagnosis, triage, or treatment are framed as assistive and preserve clinician
+    review responsibility.
+  triggers:
+  - clinical-decision-support
+  - model-inference
+  - triage-recommendation
+  - treatment-suggestion
+  required_evidence:
+  - cds-boundary-policy
+  - ui-disclaimer-examples
+  - clinician-review-workflow
+  severity: high
+  mode: advisory
+- key: part11-signature-and-record-controls
+  name: 21 CFR Part 11 Signature & Record Controls
+  description: Where regulated electronic records or signatures apply, the system preserves identity, record integrity, and
+    signature meaning appropriately.
+  triggers:
+  - electronic-signature
+  - regulated-record
+  - clinical-trial-flow
+  - approval-step
+  required_evidence:
+  - part11-assessment
+  - signature-control-spec
+  - record-integrity-tests
+  severity: high
+  mode: advisory

@@ -1,0 +1,116 @@
+key: human-oversight-decision-accountability
+name: Human Oversight & Decision Accountability
+category: ai
+description: Governance for systems that recommend, rank, score, or decide things that materially affect people or operations.
+when_to_apply_signals:
+- automated decision
+- recommendation
+- ranking
+- fraud score
+- eligibility
+- clinical decision support
+- AI assistant
+common_archetypes:
+- ai-ml-application
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- enterprise-saas
+- consumer-web-app
+- analytics-dashboard
+regulatory_refs:
+- Regulation (EU) 2024/1689
+- GDPR
+wards:
+- key: human-review-for-high-impact-outcomes
+  name: Human Review for High-Impact Outcomes
+  description: High-impact recommendations or automated actions that affect rights, money, health, access, or account standing
+    receive human review before finalization.
+  triggers:
+  - automated-decision
+  - fraud-block
+  - credit-or-pricing-decision
+  - clinical-decision-support
+  - account-enforcement
+  required_evidence:
+  - high-impact-decision-register
+  - review-workflow-spec
+  - human-approval-audit
+  severity: high
+  mode: advisory
+- key: abstain-on-low-confidence-or-missing-context
+  name: Abstain on Low Confidence or Missing Context
+  description: The system can decline, defer, or request more information when confidence, source quality, or policy coverage
+    is insufficient.
+  triggers:
+  - automated-decision
+  - model-inference
+  - agent-run
+  - recommendation-engine
+  required_evidence:
+  - abstention-policy
+  - confidence-threshold-tests
+  - fallback-flow-design
+  severity: medium
+  mode: advisory
+- key: operator-override-and-appeal
+  name: Operator Override & Appeal
+  description: Users or operators can challenge or reverse consequential automated outcomes through a durable, reviewable
+    process.
+  triggers:
+  - automated-decision
+  - account-ban
+  - content-takedown
+  - eligibility-denial
+  required_evidence:
+  - appeal-workflow
+  - override-policy
+  - appeal-outcome-audit
+  severity: medium
+  mode: advisory
+- key: decision-traceability
+  name: Decision Traceability
+  description: Important decisions retain enough inputs, model versions, policy versions, and actor context to reconstruct
+    how the outcome occurred.
+  triggers:
+  - automated-decision
+  - fraud-score
+  - triage-priority
+  - recommendation-rank
+  required_evidence:
+  - decision-record-schema
+  - input-output-trace-samples
+  - retention-policy
+  severity: high
+  mode: advisory
+- key: user-notice-of-automation
+  name: User Notice of Automation
+  description: Users are told when automation materially shapes an interaction, recommendation, moderation, or decision instead
+    of being quietly steered by a ghost in the vending machine.
+  triggers:
+  - automated-decision
+  - ai-assistant
+  - content-ranking
+  - fraud-review
+  required_evidence:
+  - user-notice-copy
+  - surface-inventory
+  - notice-acceptance-tests
+  severity: medium
+  mode: advisory
+- key: separation-of-drafting-and-approval
+  name: Separation of Drafting & Approval
+  description: Where AI drafts records, messages, contracts, or orders, approval is a separate act with a named human or policy-authorized
+    owner.
+  triggers:
+  - ai-generated-draft
+  - clinical-note-draft
+  - regulatory-report-draft
+  - customer-communication-draft
+  required_evidence:
+  - draft-approval-workflow
+  - signature-or-approval-log
+  - responsibility-matrix
+  severity: medium
+  mode: advisory

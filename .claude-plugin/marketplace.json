@@ -1,0 +1,36 @@
+{
+  "name": "grimoire-skills-marketplace",
+  "owner": {
+    "name": "tapania",
+    "email": "tapania@gmail.com"
+  },
+  "metadata": {
+    "description": "Grimoire domain decomposition skills for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "grimoire-skills",
+      "description": "AI-powered domain decomposition pipeline — transform a project vision into governance-checked, dependency-resolved implementation slices through structured exploration",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/grimoire",
+        "./skills/grimoire-vision",
+        "./skills/grimoire-vision-playground",
+        "./skills/grimoire-archaeology",
+        "./skills/grimoire-governance",
+        "./skills/grimoire-school-tree-composer",
+        "./skills/grimoire-taxonomy",
+        "./skills/grimoire-expand",
+        "./skills/grimoire-ritual",
+        "./skills/grimoire-gate-check",
+        "./skills/grimoire-slicing",
+        "./skills/grimoire-familiar",
+        "./skills/grimoire-pathfinder",
+        "./skills/grimoire-refactor",
+        "./skills/grimoire-retrospective"
+      ]
+    }
+  ]
+}

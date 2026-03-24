@@ -1,0 +1,136 @@
+key: identity-access-security
+name: Identity & Access Security
+category: core
+description: Authentication, authorization, session control, and secret hygiene across user, admin, and machine identities.
+when_to_apply_signals:
+- login
+- SSO
+- RBAC
+- admin
+- API key
+- service account
+- session
+- permission
+common_archetypes:
+- enterprise-saas
+- consumer-web-app
+- internal-tool-backoffice
+- ecommerce-platform
+- real-time-collaboration
+- content-publishing-platform
+- mobile-app-with-backend
+- progressive-web-app
+- desktop-application
+- cross-platform-app
+- browser-game
+- mobile-game
+- multiplayer-game-server
+- cli-tool
+- api-service-microservice
+- open-source-library-sdk
+- browser-extension
+- infrastructure-platform-tool
+- data-pipeline-etl
+- ai-ml-application
+- analytics-dashboard
+- fintech-payments
+- healthcare-clinical
+- edtech-lms
+- govtech-public-sector
+- iot-platform
+- embedded-system
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: protected-surface-authentication
+  name: Authentication on Protected Surfaces
+  description: Any surface that reveals or mutates non-public data requires explicit authentication; anonymous access is allowed
+    only where deliberately declared.
+  triggers:
+  - protected-endpoint
+  - admin-surface
+  - api-endpoint
+  - user-data-surface
+  required_evidence:
+  - auth-surface-inventory
+  - auth-flow-diagram
+  - endpoint-auth-audit
+  severity: high
+  mode: sealed
+- key: least-privilege-authorization
+  name: Least-Privilege Authorization
+  description: Actions are gated by explicit permissions or policy; users, support staff, and services receive only the access
+    they need.
+  triggers:
+  - data-mutation
+  - admin-action
+  - settings-change
+  - support-tooling
+  - service-account
+  required_evidence:
+  - permission-matrix
+  - authorization-test-coverage
+  - privilege-review-log
+  severity: high
+  mode: advisory
+- key: step-up-for-sensitive-actions
+  name: Step-Up for Sensitive Actions
+  description: High-risk actions such as payout changes, deletion, credential resets, exports, and policy changes require
+    stronger re-authentication or approval.
+  triggers:
+  - credential-change
+  - payout-change
+  - account-deletion
+  - data-export
+  - role-escalation
+  required_evidence:
+  - sensitive-action-list
+  - step-up-auth-design
+  - approval-flow-tests
+  severity: medium
+  mode: advisory
+- key: session-lifecycle-control
+  name: Session Lifecycle Control
+  description: Sessions and tokens are time-bounded, revocable, rotated where appropriate, and invalidated on logout or credential/security
+    events.
+  triggers:
+  - user-login
+  - session-creation
+  - token-issuance
+  - password-reset
+  required_evidence:
+  - session-lifecycle-doc
+  - token-rotation-design
+  - logout-propagation-tests
+  severity: medium
+  mode: advisory
+- key: service-identity-boundaries
+  name: Service Identity Boundaries
+  description: Machine-to-machine calls use scoped credentials with explicit trust boundaries; shared static secrets and broad
+    wildcard access are avoided.
+  triggers:
+  - service-to-service-call
+  - background-job
+  - queue-consumer
+  - webhook-handler
+  required_evidence:
+  - service-authn-design
+  - credential-scope-inventory
+  - machine-identity-rotation-plan
+  severity: high
+  mode: advisory
+- key: secret-storage-and-rotation
+  name: Secret Storage & Rotation
+  description: Secrets, signing keys, and certificates are stored in approved secret stores, never embedded in code or client
+    bundles, and rotated on a defined cadence.
+  triggers:
+  - stores-secrets
+  - signing-key
+  - certificate
+  - deployment-pipeline
+  required_evidence:
+  - secret-inventory
+  - rotation-policy
+  - secret-scan-results
+  severity: high
+  mode: advisory

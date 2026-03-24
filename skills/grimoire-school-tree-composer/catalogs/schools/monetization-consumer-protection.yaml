@@ -1,0 +1,114 @@
+key: monetization-consumer-protection
+name: Monetization & Consumer Protection
+category: product
+description: Fairness, disclosure, cancellation, refunds, and spending controls for revenue features touching end users.
+when_to_apply_signals:
+- subscription
+- billing
+- ads
+- IAP
+- loot box
+- fees
+- refund
+- trial
+common_archetypes:
+- consumer-web-app
+- ecommerce-platform
+- mobile-game
+- browser-game
+- media-streaming-platform
+- mobile-app-with-backend
+- cross-platform-app
+- edtech-lms
+regulatory_refs:
+- Digital Services Act
+- PSD2
+wards:
+- key: clear-pricing-and-fee-disclosure
+  name: Clear Pricing & Fee Disclosure
+  description: Prices, recurring terms, taxes/fees where shown, and material purchase conditions are visible before commitment.
+  triggers:
+  - checkout-flow
+  - subscription-billing
+  - in-app-purchase
+  - pricing-page
+  required_evidence:
+  - pricing-copy-review
+  - checkout-screenshots
+  - fee-disclosure-checklist
+  severity: high
+  mode: advisory
+- key: easy-cancellation-and-downgrade
+  name: Easy Cancellation & Downgrade
+  description: Subscription cancellation or downgrade is not materially harder than signup and does not rely on hidden support
+    rituals.
+  triggers:
+  - subscription-billing
+  - plan-change
+  - trial-conversion
+  required_evidence:
+  - cancellation-flow-spec
+  - self-serve-account-screens
+  - cancellation-test-results
+  severity: high
+  mode: advisory
+- key: dark-pattern-ban
+  name: Dark Pattern Ban
+  description: Choice architecture for consent, upsell, and checkout avoids deceptive defaults, disguised buttons, or forced
+    continuity tricks.
+  triggers:
+  - consent-flow
+  - checkout-flow
+  - upsell-modal
+  - trial-conversion
+  required_evidence:
+  - ux-pattern-review
+  - choice-architecture-checklist
+  - legal-review-notes
+  severity: high
+  mode: advisory
+- key: refund-and-reversal-disclosure
+  name: Refund & Reversal Disclosure
+  description: Refund eligibility, chargeback implications, and reversal timing are documented where the product takes consumer
+    money.
+  triggers:
+  - checkout-flow
+  - refund-processing
+  - subscription-billing
+  - IAP-support
+  required_evidence:
+  - refund-policy
+  - support-script
+  - refund-flow-tests
+  severity: medium
+  mode: advisory
+- key: parental-spend-controls
+  name: Parental Spend Controls
+  description: Products with child or teen use cases and spend paths provide age-appropriate guardrails on payment methods
+    and recurring spend.
+  triggers:
+  - minors-users
+  - in-app-purchase
+  - subscription-billing
+  - gift-purchase
+  required_evidence:
+  - age-tier-monetization-policy
+  - parental-control-flow
+  - spend-limit-tests
+  severity: medium
+  mode: advisory
+- key: randomized-monetization-disclosure
+  name: Randomized Monetization Disclosure
+  description: Randomized paid rewards or chance mechanics disclose relevant odds, contents, or region-specific restrictions
+    where applicable.
+  triggers:
+  - loot-box
+  - gacha
+  - random-reward-purchase
+  - pack-opening
+  required_evidence:
+  - odds-disclosure-spec
+  - region-restriction-matrix
+  - store-compliance-checklist
+  severity: medium
+  mode: advisory

@@ -1,0 +1,22 @@
+key: realtime-collaboration-suite
+name: Realtime Collaboration Suite
+description: For shared documents, whiteboards, code or content editors, and mixed offline/online co-authoring.
+apply_when_signals:
+- real-time collaboration
+- presence
+- shared editing
+- whiteboard
+- CRDT
+- OT
+recommended_school_keys:
+- collaboration-integrity
+- content-integrity-editorial-governance
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- reliability-resilience
+- observability-incident-response
+recommended_mode_escalations: []
+notes: Use when multiple people can touch the same artifact and argue with physics simultaneously.

@@ -1,0 +1,23 @@
+key: kid-facing-edtech
+name: Kid-Facing EdTech
+description: For products used by children or schools where learner privacy, accommodations, and moderation collide.
+apply_when_signals:
+- student
+- school
+- teacher
+- quiz
+- children
+- under 13
+- LMS
+- classroom
+recommended_school_keys:
+- learner-protection-and-academic-integrity
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- trust-safety-abuse
+- content-integrity-editorial-governance
+- reliability-resilience
+- observability-incident-response
+recommended_mode_escalations: []
+notes: Use when schools, guardians, accommodations, or proctoring are anywhere in the room.

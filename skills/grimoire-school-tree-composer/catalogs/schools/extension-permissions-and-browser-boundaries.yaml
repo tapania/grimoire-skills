@@ -1,0 +1,103 @@
+key: extension-permissions-and-browser-boundaries
+name: Extension Permissions & Browser Boundaries
+category: platform
+description: Permission scope, content script isolation, and store-policy hygiene for browser extensions.
+when_to_apply_signals:
+- browser extension
+- manifest
+- content script
+- host permission
+- Chrome
+- Firefox
+- Safari
+common_archetypes:
+- browser-extension
+regulatory_refs:
+- Chrome Web Store policies
+wards:
+- key: least-privilege-extension-permissions
+  name: Least-Privilege Extension Permissions
+  description: Requested extension permissions are the minimum needed for declared behavior and are re-justified when features
+    expand.
+  triggers:
+  - browser-extension-permission
+  - manifest-permission-change
+  - store-submission
+  required_evidence:
+  - permission-justification-matrix
+  - manifest-diff-review
+  - store-submission-checklist
+  severity: high
+  mode: advisory
+- key: host-permission-scope-review
+  name: Host Permission Scope Review
+  description: Domain/host access is constrained to the sites the extension truly needs rather than casually asking for 'basically
+    the internet.'
+  triggers:
+  - host-permission
+  - content-script
+  - cross-origin-request
+  required_evidence:
+  - host-scope-inventory
+  - feature-to-domain-map
+  - permission-narrowing-review
+  severity: high
+  mode: advisory
+- key: content-script-boundary
+  name: Content Script Boundary
+  description: Content scripts, page scripts, and extension pages respect data and execution boundaries; secrets and privileged
+    APIs stay out of page scope.
+  triggers:
+  - content-script
+  - message-passing
+  - page-injection
+  required_evidence:
+  - boundary-design-doc
+  - message-schema-audit
+  - secret-exposure-tests
+  severity: high
+  mode: sealed
+- key: no-sensitive-secrets-in-extension-storage
+  name: No Sensitive Secrets in Extension Storage
+  description: Long-lived secrets or reusable credentials are not stored in extension storage areas that can be trivially
+    extracted or synced.
+  triggers:
+  - extension-storage
+  - stores-credentials
+  - api-token
+  - oauth-refresh-token
+  required_evidence:
+  - storage-policy
+  - credential-scope-review
+  - token-handling-tests
+  severity: high
+  mode: advisory
+- key: store-policy-compatibility
+  name: Store Policy Compatibility
+  description: Capabilities and update paths are reviewed against browser store policies before launch so approval surprises
+    happen in design, not release hour.
+  triggers:
+  - store-submission
+  - remote-code-use
+  - tracking-behavior
+  - permission-change
+  required_evidence:
+  - policy-checklist
+  - submission-review-notes
+  - store-compliance-audit
+  severity: medium
+  mode: advisory
+- key: cross-browser-manifest-audit
+  name: Cross-Browser Manifest Audit
+  description: Where multi-browser support is claimed, manifest behavior, permission semantics, and API fallbacks are tested
+    per target browser.
+  triggers:
+  - cross-browser-support
+  - manifest-build
+  - browser-specific-api
+  required_evidence:
+  - browser-test-matrix
+  - manifest-variant-spec
+  - compatibility-results
+  severity: medium
+  mode: advisory

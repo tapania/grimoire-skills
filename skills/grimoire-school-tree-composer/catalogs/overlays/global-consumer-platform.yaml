@@ -1,0 +1,29 @@
+key: global-consumer-platform
+name: Global Consumer Platform
+description: For public-facing B2C apps with growth loops, UGC, subscriptions or ads, and multilingual user populations.
+apply_when_signals:
+- consumer
+- social
+- marketplace
+- UGC
+- global audience
+- subscriptions
+- ads
+- viral
+recommended_school_keys:
+- identity-access-security
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- trust-safety-abuse
+- ranking-recommendation-integrity
+- monetization-consumer-protection
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+recommended_mode_escalations:
+- school_key: application-security
+  ward_key: safe-rendering-of-untrusted-content
+  mode: sealed
+notes: Use for social, community, creator, marketplace, and discovery-heavy consumer products.

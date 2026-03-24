@@ -1,0 +1,114 @@
+key: data-governance-quality-lineage
+name: Data Governance, Quality & Lineage
+category: core
+description: Schema discipline, lineage, freshness, and reproducibility for data that drives reports, ML, automation, or regulated
+  decisions.
+when_to_apply_signals:
+- ETL
+- analytics
+- warehouse
+- lineage
+- schema
+- dashboard
+- training data
+common_archetypes:
+- data-pipeline-etl
+- analytics-dashboard
+- ai-ml-application
+- enterprise-saas
+- fintech-payments
+- healthcare-clinical
+- iot-platform
+- media-streaming-platform
+regulatory_refs: []
+wards:
+- key: schema-contracts
+  name: Schema Contracts
+  description: Producers and consumers define schema expectations, change management, and nullable/optional behavior so downstream
+    systems do not learn by explosion.
+  triggers:
+  - schema-change
+  - event-stream
+  - data-pipeline-stage
+  - analytics-query
+  required_evidence:
+  - schema-registry-or-spec
+  - compatibility-check-results
+  - change-review-record
+  severity: high
+  mode: advisory
+- key: lineage-capture
+  name: Lineage Capture
+  description: Important datasets, derived metrics, and model inputs can be traced back to source systems, transforms, and
+    execution history.
+  triggers:
+  - data-pipeline-stage
+  - materialized-view
+  - model-training
+  - dashboard-metric
+  required_evidence:
+  - lineage-map
+  - pipeline-run-index
+  - source-to-metric-trace-example
+  severity: medium
+  mode: advisory
+- key: quarantined-bad-records
+  name: Quarantined Bad Records
+  description: Malformed, unexpected, or policy-violating records are isolated with enough context to debug them instead of
+    poisoning the whole pipeline.
+  triggers:
+  - message-ingest
+  - data-pipeline-stage
+  - stream-processing
+  - bulk-import
+  required_evidence:
+  - dead-letter-design
+  - bad-record-samples
+  - quarantine-replay-runbook
+  severity: high
+  mode: advisory
+- key: freshness-and-completeness-slos
+  name: Freshness & Completeness SLOs
+  description: Operational or decision-making datasets declare tolerated staleness and completeness thresholds and alert when
+    they drift.
+  triggers:
+  - dashboard-metric
+  - report-generation
+  - feature-store
+  - analytics-query
+  required_evidence:
+  - freshness-slo-catalog
+  - completeness-checks
+  - data-delay-alert-config
+  severity: medium
+  mode: advisory
+- key: metric-definition-governance
+  name: Metric Definition Governance
+  description: Business metrics with user or financial impact are defined centrally enough that multiple teams do not ship
+    contradictory truths.
+  triggers:
+  - dashboard-metric
+  - executive-report
+  - billing-metric
+  - experiment-metric
+  required_evidence:
+  - metric-dictionary
+  - metric-ownership-register
+  - definition-review-log
+  severity: medium
+  mode: advisory
+- key: reproducible-transformations
+  name: Reproducible Transformations
+  description: The logic used to produce reports, features, or regulatory outputs can be rerun against the same inputs and
+    yield explainable results.
+  triggers:
+  - batch-job
+  - stream-processing
+  - regulatory-report
+  - model-training
+  required_evidence:
+  - transformation-spec
+  - versioned-job-definitions
+  - rerun-verification-results
+  severity: medium
+  mode: advisory

@@ -1,0 +1,114 @@
+key: service-interface-and-runtime-governance
+name: Service Interface & Runtime Governance
+category: platform
+description: Idempotency, deadlines, error contracts, and rate-limit semantics for APIs and distributed services.
+when_to_apply_signals:
+- API service
+- microservice
+- HTTP
+- gRPC
+- webhook
+- retry
+- timeout
+- idempotency
+common_archetypes:
+- api-service-microservice
+- enterprise-saas
+- data-pipeline-etl
+- analytics-dashboard
+- infrastructure-platform-tool
+- ai-ml-application
+- ecommerce-platform
+- multiplayer-game-server
+regulatory_refs: []
+wards:
+- key: idempotency-for-retryable-operations
+  name: Idempotency for Retryable Operations
+  description: Operations likely to be retried by clients, queues, or upstreams define idempotency behavior instead of turning
+    retries into duplicate side effects.
+  triggers:
+  - api-endpoint
+  - webhook-handler
+  - queue-consumer
+  - financial-state-change
+  required_evidence:
+  - idempotency-policy
+  - request-key-design
+  - retry-behavior-tests
+  severity: high
+  mode: advisory
+- key: timeout-and-deadline-propagation
+  name: Timeout & Deadline Propagation
+  description: Services propagate deadlines or cancellation so overload does not accumulate as undead requests haunting the
+    mesh.
+  triggers:
+  - service-to-service-call
+  - api-endpoint
+  - background-job
+  - stream-processing
+  required_evidence:
+  - timeout-policy
+  - deadline-propagation-design
+  - latency-failure-tests
+  severity: medium
+  mode: advisory
+- key: stable-error-taxonomy
+  name: Stable Error Taxonomy
+  description: External and internal callers receive errors with stable categories and actionable meaning rather than a confetti
+    cannon of status codes and vibes.
+  triggers:
+  - api-endpoint
+  - sdk-surface
+  - webhook-handler
+  - cli-output
+  required_evidence:
+  - error-taxonomy-spec
+  - contract-tests
+  - error-example-catalog
+  severity: medium
+  mode: advisory
+- key: pagination-filtering-and-ordering-contract
+  name: Pagination, Filtering & Ordering Contract
+  description: Collection endpoints define durable semantics for pagination, sorting, and filtering so clients can safely
+    iterate and resume.
+  triggers:
+  - api-endpoint
+  - search-endpoint
+  - list-view
+  - report-export
+  required_evidence:
+  - collection-contract-spec
+  - pagination-test-cases
+  - sorting-stability-audit
+  severity: medium
+  mode: advisory
+- key: rate-limit-contracts
+  name: Rate Limit Contracts
+  description: APIs and service boundaries declare rate limits, backoff expectations, and overload responses in a way callers
+    can actually implement.
+  triggers:
+  - api-endpoint
+  - public-facing
+  - partner-integration
+  - background-job
+  required_evidence:
+  - rate-limit-policy
+  - response-header-spec
+  - abuse-test-results
+  severity: medium
+  mode: advisory
+- key: compatibility-for-eventual-consistency
+  name: Compatibility for Eventual Consistency
+  description: If reads may lag writes or views are eventually consistent, the behavior is explicit enough that clients do
+    not misinterpret stale state as truth.
+  triggers:
+  - replication-flow
+  - async-projection
+  - materialized-view
+  - read-after-write-sensitive-flow
+  required_evidence:
+  - consistency-model-doc
+  - client-guidance
+  - staleness-test-results
+  severity: medium
+  mode: advisory

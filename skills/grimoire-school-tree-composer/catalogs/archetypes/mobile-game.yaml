@@ -1,0 +1,43 @@
+archetype_key: mobile-game
+archetype_name: Mobile Game
+tier: games
+description: Mobile game (Unity/native) with IAP/ads/analytics, performance constraints, and store policy pressure.
+detection_signals:
+- Unity
+- mobile game
+- in-app purchase
+- IAP
+- rewarded ads
+- ad mediation
+- gacha
+- loot box
+- daily login
+- energy system
+- leaderboard
+- analytics
+- ARPU
+- Google Play Billing
+- StoreKit
+- app store review
+default_school_keys:
+- application-security
+- privacy-data-protection
+- accessibility-inclusive-design
+- internationalization-localization
+- mobile-lifecycle-device-experience
+- game-fair-play-and-live-ops
+- monetization-consumer-protection
+- reliability-resilience
+- observability-incident-response
+- supply-chain-dependency-governance
+optional_school_keys:
+- trust-safety-abuse
+- financial-controls-and-payments
+- records-retention-legal-hold
+recommended_overlay_packs:
+- global-consumer-platform
+- offline-first-cross-platform
+recommended_mode_escalations:
+- game-fair-play-and-live-ops.authoritative-competitive-state
+notes: Mobile games need to survive low-end devices, store policies, IAP disputes, and inventive forms of cheating by people
+  with too much free time.

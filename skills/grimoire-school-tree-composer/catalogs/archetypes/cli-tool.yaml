@@ -1,0 +1,37 @@
+archetype_key: cli-tool
+archetype_name: CLI Tool
+tier: developer-and-infrastructure-tools
+description: Command-line utility with fast startup, predictable output, safe file operations, and easy distribution.
+detection_signals:
+- CLI
+- command line
+- terminal
+- subcommand
+- flags
+- stdout
+- stderr
+- exit code
+- pipe
+- shell completion
+- single binary
+- brew install
+- apt install
+- man page
+- non-interactive
+- CI
+default_school_keys:
+- application-security
+- technical-constraints-architecture
+- command-line-and-automation-discipline
+- developer-experience-and-sdk-governance
+- supply-chain-dependency-governance
+optional_school_keys:
+- service-interface-and-runtime-governance
+- privacy-data-protection
+- identity-access-security
+- observability-incident-response
+recommended_overlay_packs:
+- developer-toolchain
+recommended_mode_escalations:
+- command-line-and-automation-discipline.shell-safe-escaping
+notes: CLI defaults should assume scripting, pipes, and users who will absolutely feed it bizarre input at 2 a.m.
